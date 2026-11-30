@@ -6,23 +6,19 @@ import { Navbar } from "@/components/layout/Navbar";
 import { MuktiHeroBanner } from "@/components/mukti/MuktiHeroBanner";
 import { MuktiBestSellersSection } from "@/components/mukti/MuktiBestSellersSection";
 import { MuktiDiscoverProductsSection } from "@/components/mukti/MuktiDiscoverProductsSection";
-import { MuktiAboutSection } from "@/components/mukti/MuktiAboutSection";
+import { MuktiFaqAndProvenance } from "@/components/mukti/MuktiFaqAndProvenance";
 import { CustomerTestimonialsSection } from "@/components/common/CustomerTestimonialsSection";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { BottomNav } from "@/components/layout/BottomNav";
+import { scrollToTarget } from "@/lib/scroll";
 
 export default function MuktiPage() {
   useEffect(() => {
-    // Smooth scroll to target hash on load or on hashchange
+    // Smooth scroll to target hash on load or on hashchange via Lenis
     const scrollToHash = () => {
       if (typeof window !== "undefined" && window.location.hash) {
-        const id = window.location.hash.replace("#", "");
-        const el = document.getElementById(id);
-        if (el) {
-          const y = el.getBoundingClientRect().top + window.pageYOffset - 80;
-          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-        }
+        scrollToTarget(window.location.hash, { offset: -88, duration: 1.2 });
       }
     };
 
@@ -56,8 +52,8 @@ export default function MuktiPage() {
             {/* 3rd Section: Discover Our Products Grid */}
             <MuktiDiscoverProductsSection />
 
-            {/* 4th Section: About Us & Himalayan Heritage Editorial Story */}
-            <MuktiAboutSection />
+            {/* 4th Section: FAQ, Four Pillars & Editorial Banner (Rooted in Source. Honored by Hand.) */}
+            <MuktiFaqAndProvenance />
 
             {/* 5th Section: Dedicated Mukti Rudraksha Customer Testimonials */}
             <CustomerTestimonialsSection category="mukti" />

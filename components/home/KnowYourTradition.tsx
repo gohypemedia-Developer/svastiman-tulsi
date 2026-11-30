@@ -118,6 +118,15 @@ export function KnowYourTradition() {
     activeIndexRef.current = activeIndex;
   }, [activeIndex]);
 
+  const scrollTargetY = (y: number) => {
+    const win = typeof window !== "undefined" ? (window as unknown as { lenis?: { scrollTo: (target: number, opts?: { duration?: number }) => void } }) : {};
+    if (win.lenis) {
+      win.lenis.scrollTo(y, { duration: 0.8 });
+    } else {
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
+
   useEffect(() => {
     let lastTransitionTime = 0;
     let touchStartY = 0;
@@ -184,7 +193,7 @@ export function KnowYourTradition() {
             window.scrollY +
             rect.top +
             (totalScrollable * targetIndex) / (SLIDES.length - 1);
-          window.scrollTo({ top: targetY, behavior: "smooth" });
+          scrollTargetY(targetY);
         }
       } else {
         // Scrolling Up
@@ -199,7 +208,7 @@ export function KnowYourTradition() {
             window.scrollY +
             rect.top +
             (totalScrollable * targetIndex) / (SLIDES.length - 1);
-          window.scrollTo({ top: targetY, behavior: "smooth" });
+          scrollTargetY(targetY);
         }
       }
     };
@@ -237,7 +246,7 @@ export function KnowYourTradition() {
           window.scrollY +
           rect.top +
           (totalScrollable * targetIndex) / (SLIDES.length - 1);
-        window.scrollTo({ top: targetY, behavior: "smooth" });
+        scrollTargetY(targetY);
       } else if (deltaY < 0 && activeIndexRef.current > 0) {
         lastTransitionTime = now;
         const targetIndex = activeIndexRef.current - 1;
@@ -248,7 +257,7 @@ export function KnowYourTradition() {
           window.scrollY +
           rect.top +
           (totalScrollable * targetIndex) / (SLIDES.length - 1);
-        window.scrollTo({ top: targetY, behavior: "smooth" });
+        scrollTargetY(targetY);
       }
     };
 

@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { scrollToTarget } from "@/lib/scroll";
 import {
   RotateCcw,
   Compass,
@@ -447,11 +448,11 @@ export function CrystalCalculator() {
 
     setResults(resultData);
 
-    // Smooth scroll down to results
+    // Smooth scroll down to results via Lenis
     setTimeout(() => {
       const resElem = document.getElementById("crystal-results-view");
       if (resElem) {
-        resElem.scrollIntoView({ behavior: "smooth" });
+        scrollToTarget(resElem, { offset: -88, duration: 1.2 });
       }
     }, 150);
   };

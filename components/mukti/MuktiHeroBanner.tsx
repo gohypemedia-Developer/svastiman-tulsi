@@ -2,13 +2,13 @@
 
 import React from "react";
 import Image from "next/image";
+import { scrollToTarget } from "@/lib/scroll";
 
 export function MuktiHeroBanner() {
   const scrollToProduct = () => {
     const el = document.getElementById("mukti-best-sellers") || document.getElementById("discover-our-products");
     if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 85;
-      window.scrollTo({ top, behavior: "smooth" });
+      scrollToTarget(el, { offset: -88, duration: 1.2 });
     }
   };
 

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Plus, Minus } from "lucide-react";
+import { scrollToTarget } from "@/lib/scroll";
 
 const FAQ_ITEMS = [
   {
@@ -50,8 +51,7 @@ export function MuktiFaqAndProvenance({ onAcquireClick }: MuktiFaqAndProvenanceP
     }
     const el = document.getElementById("mukti-best-sellers");
     if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 85;
-      window.scrollTo({ top, behavior: "smooth" });
+      scrollToTarget(el, { offset: -88, duration: 1.2 });
     }
   };
 

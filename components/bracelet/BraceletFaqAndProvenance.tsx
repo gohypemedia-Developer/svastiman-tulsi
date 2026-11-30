@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { Plus, Minus } from "lucide-react";
+import { scrollToTarget } from "@/lib/scroll";
 
 const FAQ_ITEMS = [
   {
@@ -49,8 +50,7 @@ export function BraceletFaqAndProvenance({ onAcquireClick }: BraceletFaqAndProve
     }
     const el = document.getElementById("bracelet-best-sellers");
     if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 85;
-      window.scrollTo({ top, behavior: "smooth" });
+      scrollToTarget(el, { offset: -88, duration: 1.2 });
     }
   };
 

@@ -2,14 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
+import { scrollToTarget } from "@/lib/scroll";
 
 export function MuktiCalloutBanner() {
   const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 85;
-      window.scrollTo({ top, behavior: "smooth" });
-    }
+    scrollToTarget(id, { offset: -88, duration: 1.2 });
   };
 
   return (

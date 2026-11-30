@@ -2,13 +2,13 @@
 
 import React from "react";
 import Image from "next/image";
+import { scrollToTarget } from "@/lib/scroll";
 
 export function BraceletHeroBanner() {
   const scrollToProduct = () => {
     const el = document.getElementById("bracelet-best-sellers") || document.getElementById("discover-bracelet-products");
     if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 85;
-      window.scrollTo({ top, behavior: "smooth" });
+      scrollToTarget(el, { offset: -88, duration: 1.2 });
     }
   };
 

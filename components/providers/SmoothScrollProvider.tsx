@@ -12,6 +12,18 @@ function RouteAndAnchorHandler() {
   const pathname = usePathname();
   const lenis = useLenis();
 
+  // Expose lenis globally on window so hero buttons, page hooks & calculators can scroll smoothly
+  useEffect(() => {
+    if (lenis && typeof window !== "undefined") {
+      (window as unknown as { lenis?: typeof lenis }).lenis = lenis;
+    }
+    return () => {
+      if (typeof window !== "undefined") {
+        delete (window as unknown as { lenis?: unknown }).lenis;
+      }
+    };
+  }, [lenis]);
+
   // 1. Reset scroll to top on route change, preserving standard SPA behavior
   useEffect(() => {
     if (!lenis) return;
@@ -19,16 +31,20 @@ function RouteAndAnchorHandler() {
     // Check if an anchor hash exists on initial/current load
     if (typeof window !== "undefined" && window.location.hash) {
       const hash = window.location.hash;
-      const target = document.querySelector(hash);
-      if (target) {
-        // Wait for DOM layout to settle, then smoothly scroll to hash target with offset
-        const timer = setTimeout(() => {
-          lenis.scrollTo(target as HTMLElement, {
-            offset: -88,
-            duration: 1.2,
-          });
-        }, 100);
-        return () => clearTimeout(timer);
+      try {
+        const target = document.querySelector(hash);
+        if (target) {
+          // Wait for DOM layout to settle, then smoothly scroll to hash target with offset
+          const timer = setTimeout(() => {
+            lenis.scrollTo(target as HTMLElement, {
+              offset: -88,
+              duration: 1.2,
+            });
+          }, 100);
+          return () => clearTimeout(timer);
+        }
+      } catch {
+        // Fallback for invalid selector
       }
     }
 
@@ -36,7 +52,7 @@ function RouteAndAnchorHandler() {
     lenis.scrollTo(0, { immediate: true });
   }, [pathname, lenis]);
 
-  // 2. Smooth scrolling for internal anchor links (#hash or /#hash on homepage)
+  // 2. Smooth scrolling for internal anchor links across Tulsi, Mukti, and Bracelet
   useEffect(() => {
     if (!lenis) return;
 
@@ -50,14 +66,17 @@ function RouteAndAnchorHandler() {
       const href = anchor.getAttribute("href");
       if (!href) return;
 
-      // Handle in-page hash anchors (e.g. #know-your-tradition, /#know-your-tradition on /, or /mukti#section on /mukti)
+      // Handle in-page hash anchors (e.g. #section, /#section on /, /mukti#section on /mukti, /bracelet#section on /bracelet)
       const isMuktiAnchor = pathname === "/mukti" && href.startsWith("/mukti#");
+      const isBraceletAnchor = pathname === "/bracelet" && href.startsWith("/bracelet#");
       const isHomeAnchor = pathname === "/" && href.startsWith("/#");
       const isInPageHash = href.startsWith("#");
 
-      if (isInPageHash || isHomeAnchor || isMuktiAnchor) {
+      if (isInPageHash || isHomeAnchor || isMuktiAnchor || isBraceletAnchor) {
         const hash = isMuktiAnchor
           ? href.slice("/mukti".length)
+          : isBraceletAnchor
+          ? href.slice("/bracelet".length)
           : isHomeAnchor
           ? href.slice(1)
           : href;
@@ -71,6 +90,10 @@ function RouteAndAnchorHandler() {
               offset: -88, // Offset for top announcement bar + navbar height
               duration: 1.2,
             });
+            // Update browser URL hash cleanly without forcing browser jump
+            if (typeof window !== "undefined" && window.history) {
+              window.history.pushState(null, "", hash);
+            }
           }
         } catch {
           // If selector is invalid, fallback to native behavior
@@ -112,21 +135,28 @@ function RouteAndAnchorHandler() {
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<LenisRef>(null);
 
+  // Sync ref with window.lenis on mount
+  useEffect(() => {
+    if (lenisRef.current?.lenis && typeof window !== "undefined") {
+      (window as unknown as { lenis?: unknown }).lenis = lenisRef.current.lenis;
+    }
+  }, []);
+
   // Optimized configuration for luxury, cinematic fluid smooth scrolling
   const lenisOptions: LenisOptions = {
-    duration: 1.2,
-    easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Luxurious exponential ease
-    orientation: "vertical",
-    gestureOrientation: "vertical",
-    smoothWheel: true,
-    wheelMultiplier: 1,
+    lerp: 0.085, // Buttery smooth physical inertia damping on wheel scroll
+    wheelMultiplier: 1.0,
     touchMultiplier: 1.5,
-    infinite: false,
+    smoothWheel: true,
+    syncTouch: false,
     autoRaf: true,
     autoResize: true,
+    overscroll: true,
+    orientation: "vertical",
+    gestureOrientation: "vertical",
+    infinite: false,
     anchors: false, // Handled precisely in RouteAndAnchorHandler with -88px navbar offset
     respectReducedMotion: true, // Respects prefers-reduced-motion accessibility
-    overscroll: true,
     prevent: (node: HTMLElement) => {
       // Preserve native scrolling inside modals, dropdowns, cart drawer, dialogs, etc.
       return (

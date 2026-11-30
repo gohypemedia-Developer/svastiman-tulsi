@@ -2,13 +2,13 @@
 
 import React from "react";
 import Image from "next/image";
+import { scrollToTarget } from "@/lib/scroll";
 
 export function TulsiHeroBanner() {
   const scrollToProduct = () => {
     const el = document.getElementById("best-sellers") || document.getElementById("discover-product");
     if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 85;
-      window.scrollTo({ top, behavior: "smooth" });
+      scrollToTarget(el, { offset: -88, duration: 1.2 });
     }
   };
 

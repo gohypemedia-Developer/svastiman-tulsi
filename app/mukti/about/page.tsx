@@ -7,6 +7,7 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { CartProvider } from "@/context/CartContext";
 import { MuktiBrandPhilosophy } from "@/components/mukti/MuktiBrandPhilosophy";
+import { CustomerTestimonialsSection } from "@/components/common/CustomerTestimonialsSection";
 
 export default function MuktiAboutPage() {
   return (
@@ -17,6 +18,7 @@ export default function MuktiAboutPage() {
         {/* Mukti Brand Philosophy - Main Content */}
         <main className="flex-1">
           <MuktiBrandPhilosophy />
+          <CustomerTestimonialsSection category="mukti" />
         </main>
 
         <Footer />

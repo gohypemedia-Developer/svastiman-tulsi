@@ -154,6 +154,30 @@ body {
   overflow-x: clip;
 }
 
+/* ========================================================================= */
+/* LENIS SMOOTH SCROLL INTEGRATION                                            */
+/* ========================================================================= */
+html.lenis,
+html.lenis body {
+  height: auto !important;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 /* 4K and Ultra-Wide proportional root typography scaling */
 @media (min-width: 2560px) {
   html {

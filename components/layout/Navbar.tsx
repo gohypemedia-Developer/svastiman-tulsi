@@ -188,7 +188,7 @@ export function Navbar() {
     { name: "Amazonite Sacred Bracelet", href: "/mukti#mukti-best-sellers" },
     { name: "Natural Amazonite 108 Japa Mala", href: "/mukti#mukti-best-sellers" },
     { name: "Discover All Mukti Products (9 Items)", href: "/mukti#discover-our-products" },
-    { name: "About Us & Himalayan Heritage", href: "/mukti#about" },
+    { name: "About Us & Himalayan Heritage", href: "/mukti/about" },
   ];
 
   // Dedicated Bracelet Page Navigation Categories
@@ -299,7 +299,7 @@ export function Navbar() {
                   </div>
 
                   <Link
-                    href="/mukti#about"
+                    href="/mukti/about"
                     className={`text-[14px] 3xl:text-[15px] 4k:text-[17px] font-sans font-medium tracking-wide transition-colors ${isTransparent
                       ? "text-white hover:text-white/80"
                       : "text-[#122E46] hover:text-[#C5A880]"
@@ -536,7 +536,7 @@ export function Navbar() {
                   </div>
                 </div>
                 <Link
-                  href="/mukti#about"
+                  href="/mukti/about"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block text-base font-medium py-2.5 text-[#122E46] hover:text-[#C5A880] border-b border-[#E2DEC9]/40"
                 >

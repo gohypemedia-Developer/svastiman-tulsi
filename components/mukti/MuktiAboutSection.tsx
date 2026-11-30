@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { scrollToTarget } from "@/lib/scroll";
 
 interface MuktiAboutSectionProps {
   onAcquireClick?: () => void;
@@ -15,8 +16,7 @@ export function MuktiAboutSection({ onAcquireClick }: MuktiAboutSectionProps) {
     }
     const el = document.getElementById("mukti-best-sellers");
     if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 85;
-      window.scrollTo({ top, behavior: "smooth" });
+      scrollToTarget(el, { offset: -88, duration: 1.2 });
     }
   };
 
