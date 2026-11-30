@@ -6,7 +6,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { MuktiHeroBanner } from "@/components/mukti/MuktiHeroBanner";
 import { MuktiBestSellersSection } from "@/components/mukti/MuktiBestSellersSection";
 import { MuktiDiscoverProductsSection } from "@/components/mukti/MuktiDiscoverProductsSection";
-import { MuktiFaqAndProvenance } from "@/components/mukti/MuktiFaqAndProvenance";
+import { MuktiAboutSection } from "@/components/mukti/MuktiAboutSection";
+import { CustomerTestimonialsSection } from "@/components/common/CustomerTestimonialsSection";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -55,8 +56,11 @@ export default function MuktiPage() {
             {/* 3rd Section: Discover Our Products Grid */}
             <MuktiDiscoverProductsSection />
 
-            {/* 4th Section: FAQ, Four Pillars & Editorial Banner */}
-            <MuktiFaqAndProvenance />
+            {/* 4th Section: About Us & Himalayan Heritage Editorial Story */}
+            <MuktiAboutSection />
+
+            {/* 5th Section: Dedicated Mukti Rudraksha Customer Testimonials */}
+            <CustomerTestimonialsSection category="mukti" />
           </main>
 
           {/* Footer */}

@@ -188,20 +188,16 @@ export function Navbar() {
     { name: "Amazonite Sacred Bracelet", href: "/mukti#mukti-best-sellers" },
     { name: "Natural Amazonite 108 Japa Mala", href: "/mukti#mukti-best-sellers" },
     { name: "Discover All Mukti Products (9 Items)", href: "/mukti#discover-our-products" },
-    { name: "The Four Pillars of Origin", href: "/mukti#authenticity" },
-    { name: "Frequently Asked Questions", href: "/mukti#faq-section" },
+    { name: "About Us & Himalayan Heritage", href: "/mukti#about" },
   ];
 
   // Dedicated Bracelet Page Navigation Categories
   const braceletCategories = [
-    { name: "Grade-AAA Natural Amazonite", href: "/bracelet#bracelet-best-sellers" },
+    { name: "Amazonite : Stone of Courage & Truth (B-46)", href: "/bracelet/b-46" },
     { name: "Celestial Lapis Lazuli", href: "/bracelet#bracelet-best-sellers" },
-    { name: "Meditative Purple Amethyst", href: "/bracelet#bracelet-best-sellers" },
     { name: "Golden Tiger Eye Protection", href: "/bracelet#bracelet-best-sellers" },
     { name: "7 Chakra Multi-Stone Energy", href: "/bracelet#bracelet-best-sellers" },
     { name: "Discover All 9 Healing Bracelets", href: "/bracelet#discover-bracelet-products" },
-    { name: "The Four Pillars of Origin", href: "/bracelet#authenticity" },
-    { name: "Frequently Asked Questions", href: "/bracelet#faq-section" },
   ];
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -303,7 +299,7 @@ export function Navbar() {
                   </div>
 
                   <Link
-                    href="/mukti/about"
+                    href="/mukti#about"
                     className={`text-[14px] 3xl:text-[15px] 4k:text-[17px] font-sans font-medium tracking-wide transition-colors ${isTransparent
                       ? "text-white hover:text-white/80"
                       : "text-[#122E46] hover:text-[#C5A880]"
@@ -355,23 +351,13 @@ export function Navbar() {
                   </div>
 
                   <Link
-                    href="/bracelet#authenticity"
+                    href="/bracelet/about"
                     className={`text-[14px] 3xl:text-[15px] 4k:text-[17px] font-sans font-medium tracking-wide transition-colors ${isTransparent
                       ? "text-white hover:text-white/80"
                       : "text-[#122E46] hover:text-[#C5A880]"
                       }`}
                   >
-                    Four Pillars
-                  </Link>
-
-                  <Link
-                    href="/bracelet#faq-section"
-                    className={`text-[14px] 3xl:text-[15px] 4k:text-[17px] font-sans font-medium tracking-wide transition-colors ${isTransparent
-                      ? "text-white hover:text-white/80"
-                      : "text-[#122E46] hover:text-[#C5A880]"
-                      }`}
-                  >
-                    FAQ
+                    About Us
                   </Link>
                 </nav>
               ) : (
@@ -550,25 +536,11 @@ export function Navbar() {
                   </div>
                 </div>
                 <Link
-                  href="/mukti/about"
+                  href="/mukti#about"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block text-base font-medium py-2.5 text-[#122E46] hover:text-[#C5A880] border-b border-[#E2DEC9]/40"
                 >
                   About Us
-                </Link>
-                <Link
-                  href="/mukti#authenticity"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block text-base font-medium py-2.5 text-[#122E46] hover:text-[#C5A880] border-b border-[#E2DEC9]/40"
-                >
-                  The Four Pillars &amp; Authenticity
-                </Link>
-                <Link
-                  href="/mukti#faq-section"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block text-base font-medium py-2.5 text-[#122E46] hover:text-[#C5A880] border-b border-[#E2DEC9]/40"
-                >
-                  Frequently Asked Questions
                 </Link>
               </div>
             ) : isBraceletPage ? (
@@ -599,18 +571,11 @@ export function Navbar() {
                   </div>
                 </div>
                 <Link
-                  href="/bracelet#authenticity"
+                  href="/bracelet/about"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block text-base font-medium py-2.5 text-[#122E46] hover:text-[#C5A880] border-b border-[#E2DEC9]/40"
                 >
-                  The Four Pillars of Origin
-                </Link>
-                <Link
-                  href="/bracelet#faq-section"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block text-base font-medium py-2.5 text-[#122E46] hover:text-[#C5A880] border-b border-[#E2DEC9]/40"
-                >
-                  Frequently Asked Questions
+                  About Us
                 </Link>
               </div>
             ) : (

@@ -6,6 +6,7 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { CartProvider } from "@/context/CartContext";
 import { BraceletProductShowcase } from "@/components/bracelet/BraceletProductShowcase";
 import { BRACELET_CATALOG } from "@/lib/bracelet-catalog";
+import { CustomerTestimonialsSection } from "@/components/common/CustomerTestimonialsSection";
 
 interface PageProps {
   params: Promise<{
@@ -34,6 +35,7 @@ export default async function BraceletProductPage({ params }: PageProps) {
         {/* Product Showcase (Matching Image 1) */}
         <main className="flex-1">
           <BraceletProductShowcase productSku={code} />
+          <CustomerTestimonialsSection category="bracelet" />
         </main>
 
         {/* Footer */}

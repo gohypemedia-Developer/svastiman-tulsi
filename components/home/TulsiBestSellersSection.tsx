@@ -302,13 +302,12 @@ export function TulsiBestSellersSection() {
 
                 {/* Minimalist gradient vignette with title - visible on hover/tap */}
                 <div
-                  className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-300 flex flex-col justify-end p-3.5 sm:p-4 4k:p-6 pointer-events-none ${
-                    activeStoryId === story.id
+                  className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-300 flex flex-col justify-end p-3.5 sm:p-4 4k:p-6 pointer-events-none ${activeStoryId === story.id
                       ? "opacity-100"
                       : "opacity-0 group-hover:opacity-100"
-                  }`}
+                    }`}
                 >
-                  <h4 className="text-xs sm:text-[13px] 3xl:text-sm 4k:text-base font-sans font-medium text-white tracking-wide drop-shadow-sm">
+                  <h4 className="text-xs sm:text-[13px] 3xl:text-base 4k:text-lg font-sans font-medium text-white tracking-wide drop-shadow-sm">
                     {story.title}
                   </h4>
                 </div>
@@ -321,9 +320,8 @@ export function TulsiBestSellersSection() {
             {EDITORIAL_STORIES.map((_, i) => (
               <span
                 key={i}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  activeSlide === i ? "w-5 bg-[#122E46]" : "w-1.5 bg-[#122E46]/25"
-                }`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${activeSlide === i ? "w-5 bg-[#122E46]" : "w-1.5 bg-[#122E46]/25"
+                  }`}
               />
             ))}
           </div>
@@ -404,17 +402,17 @@ export function TulsiBestSellersSection() {
               </div>
 
               {/* Minimalist Centered Content Matching Image 2 */}
-              <div className="pt-3.5 4k:pt-5 text-center flex flex-col items-center">
+              <div className="pt-3.5 4k:pt-6 text-center flex flex-col items-center">
                 {/* Product Name */}
-                <h3 className="text-xs sm:text-[13px] 3xl:text-sm 4k:text-[16px] font-sans font-medium text-stone-800 tracking-wide text-center group-hover:text-[#122E46] transition-colors">
+                <h3 className="text-xs sm:text-[13px] 3xl:text-base 4k:text-lg font-sans font-medium text-stone-800 tracking-wide text-center group-hover:text-[#122E46] transition-colors">
                   {prod.name}
                 </h3>
 
                 {/* Centered Price */}
-                <div className="mt-1 4k:mt-1.5 flex items-center justify-center gap-1.5 4k:gap-2 text-xs sm:text-[13px] 3xl:text-sm 4k:text-[15px] font-sans text-stone-500 font-normal">
+                <div className="mt-1 4k:mt-2 flex items-center justify-center gap-1.5 4k:gap-2.5 text-xs sm:text-[13px] 3xl:text-base 4k:text-lg font-sans text-stone-500 font-normal">
                   <span>₹{prod.price}</span>
                   {prod.originalPrice && (
-                    <span className="line-through text-stone-400 text-xs 4k:text-sm font-normal">
+                    <span className="line-through text-stone-400 text-xs 3xl:text-sm 4k:text-base font-normal">
                       ₹{prod.originalPrice}
                     </span>
                   )}

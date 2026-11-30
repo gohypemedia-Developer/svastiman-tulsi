@@ -14,21 +14,31 @@ export interface BraceletCatalogItem {
     madeIn: string;
   };
   description: string;
+  shortDescription?: string;
+  stones?: string;
+  combinationBenefits?: string;
+  howToWear?: string;
+  cleansing?: string;
+  charging?: string;
+  chargingFrequency?: string;
+  careInstructions?: string;
+  certificateTesting?: string;
+  gemsGuarantee?: string;
 }
 
 export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
-  BRC01: {
-    sku: "BRC01",
-    name: "Grade-AAA Natural Amazonite Bracelet",
-    price: 1899,
-    originalPrice: 2499,
+  B46: {
+    sku: "B-46",
+    name: "Amazonite : Stone of Courage & Truth",
+    price: 899,
+    originalPrice: 1299,
     image: "/images/bracelets/bracelet_amazonite.jpg",
     gallery: [
       {
         id: "main",
         label: "Pedestal View",
         src: "/images/bracelets/bracelet_amazonite.jpg",
-        alt: "Grade-AAA Natural Amazonite Bracelet with delicate dried florals",
+        alt: "Amazonite : Stone of Courage & Truth with delicate dried florals",
       },
       {
         id: "lifestyle",
@@ -40,7 +50,7 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
         id: "wear",
         label: "Wrist Wear",
         src: "/images/bracelets/bracelet_wear_lifestyle.jpg",
-        alt: "Model wearing natural gemstone bracelets in natural sunlight",
+        alt: "Model wearing natural Amazonite crystal gemstone bracelet in sunlight",
       },
       {
         id: "macro",
@@ -50,15 +60,94 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
       },
     ],
     details: {
-      ref: "BRC01",
-      structure: "4-Strand High-Tensile Stretch",
+      ref: "B-46",
+      structure: "4-Strand High-Tensile Resilient Elastic",
       beadSize: "8.0mm Round",
-      material: "100% Grade-AAA Natural Amazonite",
-      chakra: "Throat & Heart Chakra",
-      madeIn: "Svastimān Artisan Studio",
+      material: "Amazonite + Sphatik (Clear Quartz) + Hematite Accents",
+      chakra: "Calm Communication + Emotional Balance + Grounding",
+      madeIn: "100% Natural Gemstones • Formal Lab Report Included",
     },
     description:
-      "Formed deep within pegmatite mineral veins, Grade-AAA natural Amazonite carries cool, soothing turquoise-green hues known across metaphysical traditions as the Stone of Truth and Courage. Aligns the Throat and Heart Chakras, filtering electromagnetic stress and fostering clear, serene, truthful communication.",
+      "The SVASTIMAN Amazonite Crystal Bracelet brings together amazonite with Sphatik (clear quartz) and hematite accents in a thoughtfully arranged design. Amazonite is traditionally associated with calm communication, emotional balance, grounding. Sphatik is commonly linked in crystal traditions with clarity and intention-setting, while hematite is associated with grounding and steadiness. These meanings are presented as traditional or symbolic associations, not guaranteed effects.",
+    shortDescription:
+      "A amazonite crystal bracelet, traditionally associated with calm communication, emotional balance, grounding—a thoughtful daily reminder of your personal intention.",
+    stones: "Amazonite + Sphatik + Hematite",
+    combinationBenefits: "Calm Communication + Emotional Balance + Grounding",
+    howToWear:
+      "Left wrist for calm, inward reflection; right wrist as a reminder to communicate clearly. In common modern crystal-wearing practice, the left wrist represents receiving or inward intention, and the right represents expression or action; this is optional, not a fixed rule. Wear comfortably, avoid overstretching the elastic, and remove before bathing, swimming, exercise or sleep.",
+    cleansing:
+      "Wipe gently with a clean, soft, dry microfibre cloth after wear. Do not soak or use salt water, soaps, alcohol, chemical jewellery dips, steam or ultrasonic cleaners. This design includes hematite accents, so keep the bracelet completely dry to help preserve the finish and lustre.",
+    charging:
+      "For an optional monthly intention-setting ritual, place the bracelet on a clean, dry surface overnight in indirect moonlight, or place it near a softly played singing bowl. You may also hold it between your palms, take three slow breaths and set a personal intention connected with the stated stone associations. Avoid water, salt baths and prolonged direct sunlight.",
+    chargingFrequency:
+      "A simple monthly reset, such as around the Full Moon, is sufficient if you choose to follow a charging ritual. Repeat sooner only when meaningful to you; daily or weekly charging is not necessary.",
+    careInstructions:
+      "Remove before bathing, swimming, workouts, heavy chores and sleeping. Apply perfume, lotion, hairspray and deodorant before wearing. Avoid overstretching the elastic, dropping beads on hard surfaces or storing the bracelet loose with metal jewellery. Store flat in a soft, dry pouch or separate compartment. Keep away from prolonged heat and direct sunlight.",
+    certificateTesting:
+      "100% Natural Gemstones • Authenticity You Can Trust • Each certified gemstone is accompanied by a formal laboratory report.",
+    gemsGuarantee:
+      "Each item is checked before dispatch for visible condition, finish and overall workmanship. Stone descriptions and any known treatments are based on information available from our supplier; natural stones may vary in colour, pattern, inclusions and appearance. A laboratory certificate is included only where the product listing specifically states one and the corresponding report is supplied. For concerns, contact SVASTIMAN with order details and clear photographs for review under the published return and support policy. This assurance covers the stated product description and visible workmanship only; it is not a promise of healing, protection, prosperity or any other personal outcome.",
+  },
+  BRC01: {
+    sku: "B-46",
+    name: "Amazonite : Stone of Courage & Truth",
+    price: 899,
+    originalPrice: 1299,
+    image: "/images/bracelets/bracelet_amazonite.jpg",
+    gallery: [
+      {
+        id: "main",
+        label: "Pedestal View",
+        src: "/images/bracelets/bracelet_amazonite.jpg",
+        alt: "Amazonite : Stone of Courage & Truth with delicate dried florals",
+      },
+      {
+        id: "lifestyle",
+        label: "Sacred Altar",
+        src: "/images/bracelets/bracelet_hero_amazonite_shiva.jpg",
+        alt: "Amazonite stone bracelet with Lord Shiva and warm temple light",
+      },
+      {
+        id: "wear",
+        label: "Wrist Wear",
+        src: "/images/bracelets/bracelet_wear_lifestyle.jpg",
+        alt: "Model wearing natural Amazonite crystal gemstone bracelet in sunlight",
+      },
+      {
+        id: "macro",
+        label: "Crystal Texture",
+        src: "/images/bracelets/amazonite.jpg",
+        alt: "Macro crystalline texture of genuine untreated Amazonite beads",
+      },
+    ],
+    details: {
+      ref: "B-46",
+      structure: "4-Strand High-Tensile Resilient Elastic",
+      beadSize: "8.0mm Round",
+      material: "Amazonite + Sphatik (Clear Quartz) + Hematite Accents",
+      chakra: "Calm Communication + Emotional Balance + Grounding",
+      madeIn: "100% Natural Gemstones • Formal Lab Report Included",
+    },
+    description:
+      "The SVASTIMAN Amazonite Crystal Bracelet brings together amazonite with Sphatik (clear quartz) and hematite accents in a thoughtfully arranged design. Amazonite is traditionally associated with calm communication, emotional balance, grounding. Sphatik is commonly linked in crystal traditions with clarity and intention-setting, while hematite is associated with grounding and steadiness. These meanings are presented as traditional or symbolic associations, not guaranteed effects.",
+    shortDescription:
+      "A amazonite crystal bracelet, traditionally associated with calm communication, emotional balance, grounding—a thoughtful daily reminder of your personal intention.",
+    stones: "Amazonite + Sphatik + Hematite",
+    combinationBenefits: "Calm Communication + Emotional Balance + Grounding",
+    howToWear:
+      "Left wrist for calm, inward reflection; right wrist as a reminder to communicate clearly. In common modern crystal-wearing practice, the left wrist represents receiving or inward intention, and the right represents expression or action; this is optional, not a fixed rule. Wear comfortably, avoid overstretching the elastic, and remove before bathing, swimming, exercise or sleep.",
+    cleansing:
+      "Wipe gently with a clean, soft, dry microfibre cloth after wear. Do not soak or use salt water, soaps, alcohol, chemical jewellery dips, steam or ultrasonic cleaners. This design includes hematite accents, so keep the bracelet completely dry to help preserve the finish and lustre.",
+    charging:
+      "For an optional monthly intention-setting ritual, place the bracelet on a clean, dry surface overnight in indirect moonlight, or place it near a softly played singing bowl. You may also hold it between your palms, take three slow breaths and set a personal intention connected with the stated stone associations. Avoid water, salt baths and prolonged direct sunlight.",
+    chargingFrequency:
+      "A simple monthly reset, such as around the Full Moon, is sufficient if you choose to follow a charging ritual. Repeat sooner only when meaningful to you; daily or weekly charging is not necessary.",
+    careInstructions:
+      "Remove before bathing, swimming, workouts, heavy chores and sleeping. Apply perfume, lotion, hairspray and deodorant before wearing. Avoid overstretching the elastic, dropping beads on hard surfaces or storing the bracelet loose with metal jewellery. Store flat in a soft, dry pouch or separate compartment. Keep away from prolonged heat and direct sunlight.",
+    certificateTesting:
+      "100% Natural Gemstones • Authenticity You Can Trust • Each certified gemstone is accompanied by a formal laboratory report.",
+    gemsGuarantee:
+      "Each item is checked before dispatch for visible condition, finish and overall workmanship. Stone descriptions and any known treatments are based on information available from our supplier; natural stones may vary in colour, pattern, inclusions and appearance. A laboratory certificate is included only where the product listing specifically states one and the corresponding report is supplied. For concerns, contact SVASTIMAN with order details and clear photographs for review under the published return and support policy. This assurance covers the stated product description and visible workmanship only; it is not a promise of healing, protection, prosperity or any other personal outcome.",
   },
   BRC02: {
     sku: "BRC02",

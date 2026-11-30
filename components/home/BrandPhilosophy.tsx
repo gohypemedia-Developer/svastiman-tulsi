@@ -11,7 +11,7 @@ export function BrandPhilosophy() {
       {/* ========================================================================= */}
       {/* SECTION 1: FULL-PAGE HERO BANNER (IMAGE ACROSS FULL PAGE WITH OVERLAY TEXT) */}
       {/* ========================================================================= */}
-      <section className="relative w-full h-[68vh] sm:h-[78vh] lg:h-[calc(100vh-108px)] min-h-[500px] sm:min-h-[580px] lg:min-h-[660px] max-h-[880px] flex items-center justify-center overflow-hidden bg-[#122E46] select-none">
+      <section className="relative w-full h-[68vh] sm:h-[78vh] lg:h-[calc(100vh-108px)] 3xl:h-[calc(100vh-120px)] 4k:h-[calc(100vh-136px)] min-h-[500px] sm:min-h-[580px] lg:min-h-[660px] max-h-[880px] 3xl:max-h-none 4k:max-h-none flex items-center justify-center overflow-hidden bg-[#122E46] select-none">
         {/* Background Hero Image - Full Page Bleed */}
         <div className="absolute inset-0 z-0">
           <Image

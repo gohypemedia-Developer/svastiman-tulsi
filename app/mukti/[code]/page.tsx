@@ -6,6 +6,7 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { CartProvider } from "@/context/CartContext";
 import { MuktiProductShowcase } from "@/components/mukti/MuktiProductShowcase";
 import { MUKTI_CATALOG } from "@/lib/mukti-catalog";
+import { CustomerTestimonialsSection } from "@/components/common/CustomerTestimonialsSection";
 
 interface PageProps {
   params: Promise<{
@@ -34,6 +35,7 @@ export default async function MuktiProductPage({ params }: PageProps) {
         {/* Product Showcase (Matching Image 1) */}
         <main className="flex-1">
           <MuktiProductShowcase productSku={code} />
+          <CustomerTestimonialsSection category="mukti" />
         </main>
 
         {/* Footer */}

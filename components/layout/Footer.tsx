@@ -56,7 +56,7 @@ export function Footer() {
       `}</style>
 
       <div className="w-full max-w-[1380px] 3xl:max-w-[1720px] 4k:max-w-[2200px] mx-auto px-5 sm:px-8 lg:px-12 3xl:px-14 4k:px-16 pt-12 sm:pt-16 3xl:pt-20 4k:pt-24 pb-8 relative z-10">
-        
+
         {/* ========================================================================= */}
         {/* 1. TOP CENTER BRAND WORDMARK                                              */}
         {/* ========================================================================= */}
@@ -89,7 +89,7 @@ export function Footer() {
         {/* 2. MAIN 2-COLUMN (MOBILE) / 4-COLUMN (DESKTOP) FOOTER CONTENT GRID       */}
         {/* ========================================================================= */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-8 lg:gap-x-10 3xl:gap-x-16 4k:gap-x-20 gap-y-7 sm:gap-y-10 3xl:gap-y-12 4k:gap-y-16 pt-4 sm:pt-8 4k:pt-12 pb-12 sm:pb-16 4k:pb-20 text-sm">
-          
+
           {/* COLUMN 1: CUSTOMER SERVICE */}
           <div className="space-y-3 sm:space-y-3.5">
             <h4 className="font-serif text-[14px] sm:text-base 3xl:text-lg 4k:text-xl font-semibold text-[#122E46] tracking-tight">
@@ -259,16 +259,16 @@ export function Footer() {
 
             {/* OFFICE ADDRESS */}
             <div className="space-y-1.5 pt-1">
-              <h5 className="font-serif text-[14px] sm:text-base font-semibold text-[#122E46] tracking-tight">
+              <h5 className="font-serif text-[14px] sm:text-base 3xl:text-lg 4k:text-xl font-semibold text-[#122E46] tracking-tight">
                 Office Address
               </h5>
-              <p className="text-xs sm:text-[13px] text-stone-600 leading-relaxed font-light">
+              <p className="text-xs sm:text-[13px] 3xl:text-sm 4k:text-base text-stone-600 leading-relaxed font-light">
                 Himalayan Cloud Belts and Vrindavan Groves, India
               </p>
               <div className="pt-0.5">
                 <a
                   href="mailto:concierge@svastiman.com"
-                  className="block text-xs sm:text-[13px] text-[#7A6242] hover:text-[#122E46] transition-colors underline underline-offset-2 font-medium break-all"
+                  className="block text-xs sm:text-[13px] 3xl:text-sm 4k:text-base text-[#7A6242] hover:text-[#122E46] transition-colors underline underline-offset-2 font-medium break-all"
                 >
                   concierge@svastiman.com
                 </a>
@@ -281,12 +281,12 @@ export function Footer() {
             <h4 className="font-serif text-[14px] sm:text-base 3xl:text-lg 4k:text-xl font-semibold text-[#122E46] tracking-tight">
               Join Our Newsletter
             </h4>
-            <p className="text-xs sm:text-[13px] text-stone-600 leading-relaxed font-light">
+            <p className="text-xs sm:text-[13px] 3xl:text-sm 4k:text-base text-stone-600 leading-relaxed font-light">
               Get drops, tips &amp; members-only offers. No spam.
             </p>
 
             {subscribed ? (
-              <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs flex items-center gap-2">
+              <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs 4k:text-sm flex items-center gap-2">
                 <Check className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>You are subscribed to the Svastimān archive.</span>
               </div>
@@ -299,18 +299,18 @@ export function Footer() {
                     onChange={(e) => setEmail(e.target.value)}
                     required
                     placeholder="e.g. name@example.com"
-                    className="w-full bg-white border border-[#D5CDBF] rounded-lg px-3 py-2 4k:px-4 4k:py-3 text-xs 4k:text-base text-[#122E46] placeholder:text-stone-400 focus:outline-none focus:border-[#122E46] focus:ring-1 focus:ring-[#122E46]/10 transition-colors shadow-xs"
+                    className="w-full bg-white border border-[#D5CDBF] rounded-lg px-3 py-2 4k:px-4 4k:py-3 text-xs 3xl:text-sm 4k:text-base text-[#122E46] placeholder:text-stone-400 focus:outline-none focus:border-[#122E46] focus:ring-1 focus:ring-[#122E46]/10 transition-colors shadow-xs"
                   />
                   <button
                     type="submit"
-                    className="w-full bg-[#122E46] hover:bg-[#7A6242] text-[#FAF8F5] text-xs 4k:text-base font-semibold py-2.5 4k:py-3.5 rounded-lg transition-colors cursor-pointer shadow-xs text-center"
+                    className="w-full bg-[#122E46] hover:bg-[#7A6242] text-[#FAF8F5] text-xs 3xl:text-sm 4k:text-base font-semibold py-2.5 4k:py-3.5 rounded-lg transition-colors cursor-pointer shadow-xs text-center"
                   >
                     Subscribe
                   </button>
                 </div>
 
                 {/* AGREEMENT CHECKBOX */}
-                <label className="flex items-start gap-1.5 text-[10px] sm:text-[11px] text-stone-500 cursor-pointer pt-1 select-none leading-tight font-light">
+                <label className="flex items-start gap-1.5 text-[10px] sm:text-[11px] 3xl:text-xs 4k:text-sm text-stone-500 cursor-pointer pt-1 select-none leading-tight font-light">
                   <input
                     type="checkbox"
                     checked={agree}
@@ -337,12 +337,12 @@ export function Footer() {
       {/* 4. BOTTOM SUB-FOOTER BAR DIVIDED BY LINE                                  */}
       {/* ========================================================================= */}
       <div className="w-full bg-[#F4F1EA] border-t border-[#E0D8CB] relative z-10 pb-20 sm:pb-20 lg:pb-0">
-        <div className="w-full max-w-[1380px] 3xl:max-w-[1720px] 4k:max-w-[2200px] mx-auto px-5 sm:px-8 lg:px-12 3xl:px-14 4k:px-16 py-4 4k:py-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs 4k:text-sm text-stone-600">
-          <p className="tracking-tight text-center sm:text-left font-serif text-[11px] sm:text-xs">
+        <div className="w-full max-w-[1380px] 3xl:max-w-[1720px] 4k:max-w-[2200px] mx-auto px-5 sm:px-8 lg:px-12 3xl:px-14 4k:px-16 py-4 4k:py-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs 3xl:text-sm 4k:text-base text-stone-600">
+          <p className="tracking-tight text-center sm:text-left font-serif text-[11px] sm:text-xs 3xl:text-sm 4k:text-base">
             &copy; 2026 <strong className="font-semibold text-[#122E46]">Svastimān</strong>. All Rights Reserved.
           </p>
 
-          <p className="tracking-tight text-center sm:text-right font-serif text-[11px] sm:text-xs text-stone-500">
+          <p className="tracking-tight text-center sm:text-right font-serif text-[11px] sm:text-xs 3xl:text-sm 4k:text-base text-stone-500">
             A Modern Heritage House &bull; Handcrafted in India
           </p>
         </div>

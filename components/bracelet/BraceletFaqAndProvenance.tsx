@@ -139,7 +139,7 @@ export function BraceletFaqAndProvenance({ onAcquireClick }: BraceletFaqAndProve
               <h3 className="font-serif text-base 3xl:text-xl 4k:text-2xl font-semibold text-[#122E46]">
                 100% Untreated Earth Crystals
               </h3>
-              <p className="text-xs 3xl:text-base 4k:text-[18px] text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
+              <p className="text-xs sm:text-sm 3xl:text-base 4k:text-lg text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
                 Cut and hand-polished from genuine earth minerals, preserving natural crystal luster, cool tactile weight, and raw geological frequency.
               </p>
             </div>
@@ -149,7 +149,7 @@ export function BraceletFaqAndProvenance({ onAcquireClick }: BraceletFaqAndProve
               <h3 className="font-serif text-base 3xl:text-xl 4k:text-2xl font-semibold text-[#122E46]">
                 Ethically Mined Geological Belts
               </h3>
-              <p className="text-xs 3xl:text-base 4k:text-[18px] text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
+              <p className="text-xs sm:text-sm 3xl:text-base 4k:text-lg text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
                 Responsibly procured from high-vibrational mining belts across Brazil, Madagascar, Africa, and India with fair-trade artisanal partnerships.
               </p>
             </div>
@@ -159,7 +159,7 @@ export function BraceletFaqAndProvenance({ onAcquireClick }: BraceletFaqAndProve
               <h3 className="font-serif text-base 3xl:text-xl 4k:text-2xl font-semibold text-[#122E46]">
                 Chakra Alignment & Prana
               </h3>
-              <p className="text-xs 3xl:text-base 4k:text-[18px] text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
+              <p className="text-xs sm:text-sm 3xl:text-base 4k:text-lg text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
                 Harmonized with specific energetic chakras—from Root grounding to Crown clarity—infusing balance into daily modern rituals.
               </p>
             </div>
@@ -169,7 +169,7 @@ export function BraceletFaqAndProvenance({ onAcquireClick }: BraceletFaqAndProve
               <h3 className="font-serif text-base 3xl:text-xl 4k:text-2xl font-semibold text-[#122E46]">
                 Gemological Lab Certified
               </h3>
-              <p className="text-xs 3xl:text-base 4k:text-[18px] text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
+              <p className="text-xs sm:text-sm 3xl:text-base 4k:text-lg text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
                 Accompanied by verifiable mineral authenticity standards ensuring zero synthetic resins, lead-free composition, and genuine crystal structure.
               </p>
             </div>
@@ -215,7 +215,7 @@ export function BraceletFaqAndProvenance({ onAcquireClick }: BraceletFaqAndProve
                 Grade-AAA untreated gemstone bracelets strung on high-tensile resilience cord. Everyday metaphysical elegance with botanical purity.
               </p>
               <div className="pt-2 sm:pt-3">
-                <span className="inline-block border border-white text-white text-[11px] 3xl:text-xs 4k:text-sm font-mono tracking-[0.24em] uppercase px-6 sm:px-8 4k:px-10 py-2.5 sm:py-3 4k:py-4 transition-all duration-300 group-hover:bg-white group-hover:text-black">
+                <span className="inline-block border border-white text-white text-[11px] sm:text-xs 3xl:text-sm 4k:text-base font-mono tracking-[0.24em] uppercase px-6 sm:px-8 3xl:px-10 4k:px-12 py-2.5 sm:py-3 3xl:py-3.5 4k:py-4.5 transition-all duration-300 group-hover:bg-white group-hover:text-black">
                   SHOP NOW
                 </span>
               </div>

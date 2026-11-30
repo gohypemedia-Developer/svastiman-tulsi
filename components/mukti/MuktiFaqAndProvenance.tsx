@@ -139,7 +139,7 @@ export function MuktiFaqAndProvenance({ onAcquireClick }: MuktiFaqAndProvenanceP
               <h3 className="font-serif text-base 3xl:text-xl 4k:text-2xl font-semibold text-[#122E46]">
                 100% Wild Alpine Harvest
               </h3>
-              <p className="text-xs 3xl:text-base 4k:text-[18px] text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
+              <p className="text-xs sm:text-sm 3xl:text-base 4k:text-lg text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
                 Handpicked from untouched high-altitude cloud belts of Eastern Nepal (2,400m+). Never chemically treated.
               </p>
             </div>
@@ -149,7 +149,7 @@ export function MuktiFaqAndProvenance({ onAcquireClick }: MuktiFaqAndProvenanceP
               <h3 className="font-serif text-base 3xl:text-xl 4k:text-2xl font-semibold text-[#122E46]">
                 Origin: Eastern Nepal
               </h3>
-              <p className="text-xs 3xl:text-base 4k:text-[18px] text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
+              <p className="text-xs sm:text-sm 3xl:text-base 4k:text-lg text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
                 Sourced from native high-altitude Himalayan groves (2,400m+). Hand-sorted for natural deep clefts.
               </p>
             </div>
@@ -159,7 +159,7 @@ export function MuktiFaqAndProvenance({ onAcquireClick }: MuktiFaqAndProvenanceP
               <h3 className="font-serif text-base 3xl:text-xl 4k:text-2xl font-semibold text-[#122E46]">
                 Associated Deity: Lord Shiva
               </h3>
-              <p className="text-xs 3xl:text-base 4k:text-[18px] text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
+              <p className="text-xs sm:text-sm 3xl:text-base 4k:text-lg text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
                 Consecrated with Vedic Mahamrityunjaya and Gayatri mantras for inner stillness and fearless awareness.
               </p>
             </div>
@@ -169,7 +169,7 @@ export function MuktiFaqAndProvenance({ onAcquireClick }: MuktiFaqAndProvenanceP
               <h3 className="font-serif text-base 3xl:text-xl 4k:text-2xl font-semibold text-[#122E46]">
                 Digital X-Ray Certificate
               </h3>
-              <p className="text-xs 3xl:text-base 4k:text-[18px] text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
+              <p className="text-xs sm:text-sm 3xl:text-base 4k:text-lg text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
                 Includes physical laboratory certificate verifying seed locules, flotation density, and botanical purity.
               </p>
             </div>
@@ -215,7 +215,7 @@ export function MuktiFaqAndProvenance({ onAcquireClick }: MuktiFaqAndProvenanceP
                 Handcrafted genuine Himalayan Nepali Rudraksha, preserving sacred purity and daily devotional grace.
               </p>
               <div className="pt-2 sm:pt-3">
-                <span className="inline-block border border-white text-white text-[11px] 3xl:text-xs 4k:text-sm font-mono tracking-[0.24em] uppercase px-6 sm:px-8 4k:px-10 py-2.5 sm:py-3 4k:py-4 transition-all duration-300 group-hover:bg-white group-hover:text-black">
+                <span className="inline-block border border-white text-white text-[11px] sm:text-xs 3xl:text-sm 4k:text-base font-mono tracking-[0.24em] uppercase px-6 sm:px-8 3xl:px-10 4k:px-12 py-2.5 sm:py-3 3xl:py-3.5 4k:py-4.5 transition-all duration-300 group-hover:bg-white group-hover:text-black">
                   SHOP NOW
                 </span>
               </div>

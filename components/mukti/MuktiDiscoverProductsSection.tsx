@@ -202,13 +202,13 @@ export function MuktiDiscoverProductsSection() {
               </div>
 
               {/* Minimalist Centered Typography Matching Reference */}
-              <div className="pt-4 4k:pt-5 text-center flex flex-col items-center space-y-1 4k:space-y-1.5">
+              <div className="pt-4 4k:pt-6 text-center flex flex-col items-center space-y-1 4k:space-y-2">
                 <h3
-                  className="text-xs sm:text-sm 3xl:text-base 4k:text-[17px] font-sans font-medium text-[#122E46] tracking-wide text-center group-hover:text-[#7A6242] transition-colors line-clamp-1"
+                  className="text-xs sm:text-sm 3xl:text-lg 4k:text-xl font-sans font-medium text-[#122E46] tracking-wide text-center group-hover:text-[#7A6242] transition-colors line-clamp-1"
                 >
                   {prod.name}
                 </h3>
-                <p className="text-xs sm:text-[13px] 3xl:text-sm 4k:text-base font-sans text-stone-500 font-normal tracking-wider">
+                <p className="text-xs sm:text-[13px] 3xl:text-base 4k:text-lg font-sans text-stone-500 font-normal tracking-wider">
                   ₹ {prod.price.toLocaleString("en-IN")}.00 INR
                 </p>
               </div>

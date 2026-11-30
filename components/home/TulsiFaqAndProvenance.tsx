@@ -93,9 +93,8 @@ export function TulsiFaqAndProvenance({
                     </button>
 
                     <div
-                      className={`grid transition-all duration-300 ease-out overflow-hidden ${
-                        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                      }`}
+                      className={`grid transition-all duration-300 ease-out overflow-hidden ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                        }`}
                     >
                       <div className="overflow-hidden">
                         <div className="px-4 sm:px-5 4k:px-7 pb-4 sm:pb-5 4k:pb-6 pl-10 sm:pl-12 4k:pl-14 pt-2 4k:pt-3 text-xs sm:text-sm 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed border-t border-[#E5DEC8]/50">
@@ -134,7 +133,7 @@ export function TulsiFaqAndProvenance({
               <h3 className="font-serif text-base 3xl:text-xl 4k:text-2xl font-semibold text-[#122E46]">
                 100% Natural Tulsi Wood
               </h3>
-              <p className="text-xs 3xl:text-base 4k:text-[18px] text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
+              <p className="text-xs sm:text-sm 3xl:text-base 4k:text-lg text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
                 Carved from sacred holy basil heartwood. 100% pure and untreated.
               </p>
             </div>
@@ -144,7 +143,7 @@ export function TulsiFaqAndProvenance({
               <h3 className="font-serif text-base 3xl:text-xl 4k:text-2xl font-semibold text-[#122E46]">
                 Origin: Vrindavan, Braj
               </h3>
-              <p className="text-xs 3xl:text-base 4k:text-[18px] text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
+              <p className="text-xs sm:text-sm 3xl:text-base 4k:text-lg text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
                 Sourced from holy Braj Dham, hand-turned by generational artisans.
               </p>
             </div>
@@ -154,7 +153,7 @@ export function TulsiFaqAndProvenance({
               <h3 className="font-serif text-base 3xl:text-xl 4k:text-2xl font-semibold text-[#122E46]">
                 Associated Deity: Shri Krishna
               </h3>
-              <p className="text-xs 3xl:text-base 4k:text-[18px] text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
+              <p className="text-xs sm:text-sm 3xl:text-base 4k:text-lg text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
                 Consecrated with devotion to Shri Krishna for daily sadhana.
               </p>
             </div>
@@ -164,7 +163,7 @@ export function TulsiFaqAndProvenance({
               <h3 className="font-serif text-base 3xl:text-xl 4k:text-2xl font-semibold text-[#122E46]">
                 Authenticity Lab Certificate
               </h3>
-              <p className="text-xs 3xl:text-base 4k:text-[18px] text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
+              <p className="text-xs sm:text-sm 3xl:text-base 4k:text-lg text-stone-600 font-sans leading-relaxed 4k:leading-[1.7]">
                 Includes physical lab certificate verifying wood density and purity.
               </p>
             </div>
@@ -211,7 +210,7 @@ export function TulsiFaqAndProvenance({
                   Handcrafted genuine Vrindavan Tulsi, preserving sacred purity and daily devotional grace.
                 </p>
                 <div className="pt-2 sm:pt-3">
-                  <span className="inline-block border border-white text-white text-[11px] 3xl:text-xs 4k:text-sm font-mono tracking-[0.24em] uppercase px-6 sm:px-8 4k:px-10 py-2.5 sm:py-3 4k:py-4 transition-all duration-300 group-hover:bg-white group-hover:text-black">
+                  <span className="inline-block border border-white text-white text-[11px] sm:text-xs 3xl:text-sm 4k:text-base font-mono tracking-[0.24em] uppercase px-6 sm:px-8 3xl:px-10 4k:px-12 py-2.5 sm:py-3 3xl:py-3.5 4k:py-4.5 transition-all duration-300 group-hover:bg-white group-hover:text-black">
                     SHOP NOW
                   </span>
                 </div>
@@ -252,7 +251,7 @@ export function TulsiFaqAndProvenance({
                     Handcrafted genuine Vrindavan Tulsi, preserving sacred purity and daily devotional grace.
                   </p>
                   <div className="pt-2 sm:pt-3">
-                    <span className="inline-block border border-white text-white text-[11px] 3xl:text-xs 4k:text-sm font-mono tracking-[0.24em] uppercase px-6 sm:px-8 4k:px-10 py-2.5 sm:py-3 4k:py-4 transition-all duration-300 group-hover:bg-white group-hover:text-black">
+                    <span className="inline-block border border-white text-white text-[11px] sm:text-xs 3xl:text-sm 4k:text-base font-mono tracking-[0.24em] uppercase px-6 sm:px-8 3xl:px-10 4k:px-12 py-2.5 sm:py-3 3xl:py-3.5 4k:py-4.5 transition-all duration-300 group-hover:bg-white group-hover:text-black">
                       SHOP NOW
                     </span>
                   </div>

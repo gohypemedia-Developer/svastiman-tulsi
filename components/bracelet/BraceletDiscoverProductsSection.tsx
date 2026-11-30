@@ -20,10 +20,10 @@ export interface BraceletDiscoverProduct {
 const BRACELET_DISCOVER_PRODUCTS: BraceletDiscoverProduct[] = [
   {
     id: "disc-brac-01",
-    sku: "BRC01",
-    name: "Grade-AAA Natural Amazonite Bracelet",
-    price: 1899,
-    originalPrice: 2499,
+    sku: "B-46",
+    name: "Amazonite : Stone of Courage & Truth",
+    price: 899,
+    originalPrice: 1299,
     image: "/images/bracelets/bracelet_amazonite.jpg",
     category: "calm",
   },
@@ -199,15 +199,15 @@ export function BraceletDiscoverProductsSection() {
               </div>
 
               {/* Minimalist Centered Typography */}
-              <div className="pt-3.5 4k:pt-5 text-center flex flex-col items-center">
-                <h3 className="text-xs sm:text-[13px] 3xl:text-sm 4k:text-[16px] font-sans font-medium text-stone-800 tracking-wide text-center group-hover:text-[#122E46] transition-colors line-clamp-1">
+              <div className="pt-3.5 4k:pt-6 text-center flex flex-col items-center">
+                <h3 className="text-xs sm:text-[13px] 3xl:text-lg 4k:text-xl font-sans font-medium text-stone-800 tracking-wide text-center group-hover:text-[#122E46] transition-colors line-clamp-1">
                   {prod.name}
                 </h3>
 
-                <div className="mt-1 4k:mt-1.5 flex items-center justify-center gap-1.5 4k:gap-2 text-xs sm:text-[13px] 3xl:text-sm 4k:text-[15px] font-sans text-stone-500 font-normal">
+                <div className="mt-1 4k:mt-2 flex items-center justify-center gap-1.5 4k:gap-2.5 text-xs sm:text-[13px] 3xl:text-base 4k:text-lg font-sans text-stone-500 font-normal">
                   <span>₹{prod.price.toLocaleString("en-IN")}</span>
                   {prod.originalPrice && (
-                    <span className="line-through text-stone-400 text-xs 4k:text-sm font-normal">
+                    <span className="line-through text-stone-400 text-xs 3xl:text-sm 4k:text-base font-normal">
                       ₹{prod.originalPrice.toLocaleString("en-IN")}
                     </span>
                   )}

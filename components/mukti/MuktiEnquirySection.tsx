@@ -210,8 +210,8 @@ export function MuktiEnquirySection() {
               {/* Row 1: Full Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                 {/* Full Name */}
-                <div className="space-y-1.5">
-                  <label className="block text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#122E46] font-medium">
+                <div className="space-y-1.5 4k:space-y-2.5">
+                  <label className="block text-[11px] sm:text-xs 3xl:text-sm 4k:text-base font-mono uppercase tracking-wider text-[#122E46] font-medium">
                     Your Full Name <span className="text-rose-500">*</span>
                   </label>
                   <div className="relative">
@@ -220,18 +220,18 @@ export function MuktiEnquirySection() {
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                       placeholder="e.g. Aarav Sharma"
-                      className={`w-full px-3.5 py-2.5 sm:py-3 bg-[#FAF8F5] border text-xs sm:text-sm text-[#122E46] placeholder:text-stone-400 focus:outline-none transition-colors ${
+                      className={`w-full px-3.5 4k:px-5 py-2.5 sm:py-3 4k:py-4 bg-[#FAF8F5] border text-xs sm:text-sm 3xl:text-base 4k:text-lg text-[#122E46] placeholder:text-stone-400 focus:outline-none transition-colors ${
                         errors.fullName ? "border-rose-500 bg-rose-50/20" : "border-[#E8E2D5] focus:border-[#122E46]"
                       }`}
                     />
-                    <User className="absolute right-3.5 top-3 w-4 h-4 text-stone-400 pointer-events-none" />
+                    <User className="absolute right-3.5 4k:right-5 top-3 4k:top-4.5 w-4 h-4 4k:w-5 4k:h-5 text-stone-400 pointer-events-none" />
                   </div>
-                  {errors.fullName && <p className="text-[11px] text-rose-600 font-sans">{errors.fullName}</p>}
+                  {errors.fullName && <p className="text-[11px] 4k:text-sm text-rose-600 font-sans">{errors.fullName}</p>}
                 </div>
 
                 {/* Email Address */}
-                <div className="space-y-1.5">
-                  <label className="block text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#122E46] font-medium">
+                <div className="space-y-1.5 4k:space-y-2.5">
+                  <label className="block text-[11px] sm:text-xs 3xl:text-sm 4k:text-base font-mono uppercase tracking-wider text-[#122E46] font-medium">
                     Email Address <span className="text-rose-500">*</span>
                   </label>
                   <div className="relative">
@@ -240,21 +240,21 @@ export function MuktiEnquirySection() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="e.g. aarav@example.com"
-                      className={`w-full px-3.5 py-2.5 sm:py-3 bg-[#FAF8F5] border text-xs sm:text-sm text-[#122E46] placeholder:text-stone-400 focus:outline-none transition-colors ${
+                      className={`w-full px-3.5 4k:px-5 py-2.5 sm:py-3 4k:py-4 bg-[#FAF8F5] border text-xs sm:text-sm 3xl:text-base 4k:text-lg text-[#122E46] placeholder:text-stone-400 focus:outline-none transition-colors ${
                         errors.email ? "border-rose-500 bg-rose-50/20" : "border-[#E8E2D5] focus:border-[#122E46]"
                       }`}
                     />
-                    <Mail className="absolute right-3.5 top-3 w-4 h-4 text-stone-400 pointer-events-none" />
+                    <Mail className="absolute right-3.5 4k:right-5 top-3 4k:top-4.5 w-4 h-4 4k:w-5 4k:h-5 text-stone-400 pointer-events-none" />
                   </div>
-                  {errors.email && <p className="text-[11px] text-rose-600 font-sans">{errors.email}</p>}
+                  {errors.email && <p className="text-[11px] 4k:text-sm text-rose-600 font-sans">{errors.email}</p>}
                 </div>
               </div>
 
               {/* Row 2: Phone with Country Code & Configuration */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                 {/* Phone / WhatsApp */}
-                <div className="space-y-1.5">
-                  <label className="block text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#122E46] font-medium">
+                <div className="space-y-1.5 4k:space-y-2.5">
+                  <label className="block text-[11px] sm:text-xs 3xl:text-sm 4k:text-base font-mono uppercase tracking-wider text-[#122E46] font-medium">
                     Phone / WhatsApp Number <span className="text-rose-500">*</span>
                   </label>
                   <div className="flex items-center gap-2">
@@ -268,25 +268,25 @@ export function MuktiEnquirySection() {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="98765 43210"
-                        className={`w-full px-3.5 py-2.5 sm:py-3 bg-[#FAF8F5] border text-xs sm:text-sm text-[#122E46] placeholder:text-stone-400 focus:outline-none transition-colors ${
+                        className={`w-full px-3.5 4k:px-5 py-2.5 sm:py-3 4k:py-4 bg-[#FAF8F5] border text-xs sm:text-sm 3xl:text-base 4k:text-lg text-[#122E46] placeholder:text-stone-400 focus:outline-none transition-colors ${
                           errors.phone ? "border-rose-500 bg-rose-50/20" : "border-[#E8E2D5] focus:border-[#122E46]"
                         }`}
                       />
-                      <Phone className="absolute right-3.5 top-3 w-4 h-4 text-stone-400 pointer-events-none" />
+                      <Phone className="absolute right-3.5 4k:right-5 top-3 4k:top-4.5 w-4 h-4 4k:w-5 4k:h-5 text-stone-400 pointer-events-none" />
                     </div>
                   </div>
-                  {errors.phone && <p className="text-[11px] text-rose-600 font-sans">{errors.phone}</p>}
+                  {errors.phone && <p className="text-[11px] 4k:text-sm text-rose-600 font-sans">{errors.phone}</p>}
                 </div>
 
                 {/* Preferred Configuration */}
-                <div className="space-y-1.5">
-                  <label className="block text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#122E46] font-medium">
+                <div className="space-y-1.5 4k:space-y-2.5">
+                  <label className="block text-[11px] sm:text-xs 3xl:text-sm 4k:text-base font-mono uppercase tracking-wider text-[#122E46] font-medium">
                     Preferred Configuration
                   </label>
                   <select
                     value={formData.configuration}
                     onChange={(e) => setFormData({ ...formData, configuration: e.target.value })}
-                    className="w-full px-3.5 py-2.5 sm:py-3 bg-[#FAF8F5] border border-[#E8E2D5] text-xs sm:text-sm text-[#122E46] focus:border-[#122E46] focus:outline-none cursor-pointer"
+                    className="w-full px-3.5 4k:px-5 py-2.5 sm:py-3 4k:py-4 bg-[#FAF8F5] border border-[#E8E2D5] text-xs sm:text-sm 3xl:text-base 4k:text-lg text-[#122E46] focus:border-[#122E46] focus:outline-none cursor-pointer"
                   >
                     <option value="108 Japa Meditation Mala (8mm)">108 Japa Meditation Mala (8mm) • ₹4,899</option>
                     <option value="54 Beads Sadhana Half-Mala (8mm)">54 Beads Sadhana Half-Mala (8mm) • ₹2,899</option>
@@ -297,11 +297,11 @@ export function MuktiEnquirySection() {
               </div>
 
               {/* Row 3: Spiritual Sankalpa / Intention */}
-              <div className="space-y-1.5">
-                <label className="block text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#122E46] font-medium">
+              <div className="space-y-1.5 4k:space-y-2.5">
+                <label className="block text-[11px] sm:text-xs 3xl:text-sm 4k:text-base font-mono uppercase tracking-wider text-[#122E46] font-medium">
                   Primary Spiritual Sankalpa (Intention)
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 4k:gap-3 text-xs 3xl:text-sm 4k:text-base">
                   {[
                     "Inner Liberation & Meditative Stillness",
                     "Emotional Healing & Anxiety Release",
@@ -310,7 +310,7 @@ export function MuktiEnquirySection() {
                   ].map((sank) => (
                     <label
                       key={sank}
-                      className={`flex items-center gap-2.5 p-3 border cursor-pointer transition-colors ${
+                      className={`flex items-center gap-2.5 p-3 4k:p-4 border cursor-pointer transition-colors ${
                         formData.sankalpa === sank
                           ? "bg-[#F5F2EB] border-[#122E46] text-[#122E46] font-semibold"
                           : "bg-[#FAF8F5] border-[#E8E2D5] text-stone-600 hover:bg-[#F2EDE2]/40"
@@ -330,8 +330,8 @@ export function MuktiEnquirySection() {
               </div>
 
               {/* Row 4: Personal Notes / Vedic Birth Details */}
-              <div className="space-y-1.5">
-                <label className="block text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#122E46] font-medium">
+              <div className="space-y-1.5 4k:space-y-2.5">
+                <label className="block text-[11px] sm:text-xs 3xl:text-sm 4k:text-base font-mono uppercase tracking-wider text-[#122E46] font-medium">
                   Personal Notes / Astrological Birth Nakshatra <span className="text-stone-400 font-normal">(Optional)</span>
                 </label>
                 <textarea
@@ -339,7 +339,7 @@ export function MuktiEnquirySection() {
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                   placeholder="Share any specific spiritual intention, preferred deity invocation, or astrological birth details for custom sanctification."
-                  className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#E8E2D5] text-xs sm:text-sm text-[#122E46] placeholder:text-stone-400 focus:border-[#122E46] focus:outline-none resize-none"
+                  className="w-full px-3.5 4k:px-5 py-2.5 4k:py-3.5 bg-[#FAF8F5] border border-[#E8E2D5] text-xs sm:text-sm 3xl:text-base 4k:text-lg text-[#122E46] placeholder:text-stone-400 focus:border-[#122E46] focus:outline-none resize-none"
                 />
               </div>
 
@@ -352,11 +352,11 @@ export function MuktiEnquirySection() {
                     onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
                     className="mt-0.5 text-[#122E46] focus:ring-0 rounded-none cursor-pointer"
                   />
-                  <span className="text-[11px] sm:text-xs text-stone-600 font-sans leading-relaxed">
+                  <span className="text-[11px] sm:text-xs 3xl:text-sm 4k:text-base text-stone-600 font-sans leading-relaxed">
                     I agree to be contacted by Svastimān&apos;s temple sanctuary concierge regarding this sacred consecration. We honor your privacy with complete reverence — zero spam or third-party sharing.
                   </span>
                 </label>
-                {errors.consent && <p className="text-[11px] text-rose-600 font-sans mt-1">{errors.consent}</p>}
+                {errors.consent && <p className="text-[11px] 4k:text-sm text-rose-600 font-sans mt-1">{errors.consent}</p>}
               </div>
 
               {/* Submit Button */}
@@ -364,16 +364,16 @@ export function MuktiEnquirySection() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 bg-[#122E46] hover:bg-[#1B3C59] text-white text-xs sm:text-sm font-mono uppercase tracking-[0.2em] font-medium transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
+                  className="w-full py-4 3xl:py-5 4k:py-6 bg-[#122E46] hover:bg-[#1B3C59] text-white text-xs sm:text-sm 3xl:text-base 4k:text-lg font-mono uppercase tracking-[0.2em] font-medium transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-[#C5A880]" />
+                      <Loader2 className="w-4 h-4 4k:w-5 4k:h-5 animate-spin text-[#C5A880]" />
                       <span>Registering Consecration Sankalpa...</span>
                     </>
                   ) : (
                     <>
-                      <Send className="w-4 h-4 text-[#C5A880]" />
+                      <Send className="w-4 h-4 4k:w-5 4k:h-5 text-[#C5A880]" />
                       <span>Submit Consecration Reservation</span>
                     </>
                   )}

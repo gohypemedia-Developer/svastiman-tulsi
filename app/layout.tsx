@@ -6,14 +6,14 @@ import { cn } from "@/lib/utils";
 
 const serifFont = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-serif",
+  display: "swap",
 });
 
 const sansFont = Montserrat({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-sans",
+  display: "swap",
 });
 
 export const metadata: Metadata = {

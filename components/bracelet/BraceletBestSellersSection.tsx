@@ -59,19 +59,19 @@ export interface BraceletBestSellerProduct {
 const BRACELET_BEST_SELLER_PRODUCTS: BraceletBestSellerProduct[] = [
   {
     id: "prod-brac-01",
-    sku: "BRC01",
-    tag: "THROAT CHAKRA • CALM",
-    name: "Natural Amazonite Sacred Bracelet",
+    sku: "B-46",
+    tag: "CALM COMMUNICATION • GROUNDING",
+    name: "Amazonite : Stone of Courage & Truth",
     chakra: "Throat & Heart Chakra",
-    price: 1899,
-    originalPrice: 2499,
+    price: 899,
+    originalPrice: 1299,
     image: "/images/bracelets/bracelet_amazonite.jpg",
-    beadSize: "8.5mm",
+    beadSize: "8.0mm",
     weight: "24 GM",
-    material: "100% Untreated Grade-AAA Natural Amazonite Earth Crystal.",
-    origin: "Madagascar",
+    material: "Amazonite + Sphatik (Clear Quartz) + Hematite Accents",
+    origin: "100% Natural Earth Gemstones",
     description:
-      "Hand-strung natural Amazonite beads displaying iridescent sky-blue and seafoam-green hues with silky crystalline striations. Gently balances the throat and heart chakras, fostering calm composure and honest truth.",
+      "A amazonite crystal bracelet, traditionally associated with calm communication, emotional balance, grounding—a thoughtful daily reminder of your personal intention.",
   },
   {
     id: "prod-brac-02",
@@ -265,7 +265,7 @@ export function BraceletBestSellersSection() {
                       : "opacity-0 group-hover:opacity-100"
                   }`}
                 >
-                  <h4 className="text-xs sm:text-[13px] 3xl:text-sm 4k:text-base font-sans font-medium text-white tracking-wide drop-shadow-sm">
+                  <h4 className="text-xs sm:text-[13px] 3xl:text-base 4k:text-lg font-sans font-medium text-white tracking-wide drop-shadow-sm">
                     {story.title}
                   </h4>
                 </div>
@@ -292,7 +292,7 @@ export function BraceletBestSellersSection() {
         <div className="mt-12 sm:mt-18 lg:mt-24 3xl:mt-28 4k:mt-32 mb-6 sm:mb-10 3xl:mb-12 4k:mb-14 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 sm:gap-0">
           <div>
             <h2
-              className="text-2xl sm:text-3xl lg:text-[38px] 3xl:text-[44px] 4k:text-[50px] font-normal text-[#122E46] tracking-tight leading-tight"
+              className="text-2xl sm:text-3xl lg:text-[38px] 3xl:text-[46px] 4k:text-[54px] font-normal text-[#122E46] tracking-tight leading-tight"
               style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
             >
               Best Seller Bracelets
@@ -301,10 +301,10 @@ export function BraceletBestSellersSection() {
 
           <a
             href="#discover-bracelet-products"
-            className="inline-flex items-center gap-1.5 4k:gap-2 text-xs sm:text-[13px] 3xl:text-sm 4k:text-base font-sans font-medium text-stone-600 hover:text-[#122E46] transition-colors group self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 4k:gap-2.5 text-xs sm:text-[13px] 3xl:text-base 4k:text-lg font-sans font-medium text-stone-600 hover:text-[#122E46] transition-colors group self-start sm:self-auto"
           >
             <span>View All Best Seller</span>
-            <ArrowRight className="w-3.5 h-3.5 4k:w-4 4k:h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-3.5 h-3.5 4k:w-5 4k:h-5 group-hover:translate-x-1 transition-transform" />
           </a>
         </div>
 
@@ -362,15 +362,15 @@ export function BraceletBestSellersSection() {
               </div>
 
               {/* Minimalist Centered Typography */}
-              <div className="pt-3.5 4k:pt-5 text-center flex flex-col items-center">
-                <h3 className="text-xs sm:text-[13px] 3xl:text-sm 4k:text-[16px] font-sans font-medium text-stone-800 tracking-wide text-center group-hover:text-[#122E46] transition-colors">
+              <div className="pt-3.5 4k:pt-6 text-center flex flex-col items-center">
+                <h3 className="text-xs sm:text-[13px] 3xl:text-base 4k:text-lg font-sans font-medium text-stone-800 tracking-wide text-center group-hover:text-[#122E46] transition-colors">
                   {prod.name}
                 </h3>
 
-                <div className="mt-1 4k:mt-1.5 flex items-center justify-center gap-1.5 4k:gap-2 text-xs sm:text-[13px] 3xl:text-sm 4k:text-[15px] font-sans text-stone-500 font-normal">
+                <div className="mt-1 4k:mt-2 flex items-center justify-center gap-1.5 4k:gap-2.5 text-xs sm:text-[13px] 3xl:text-base 4k:text-lg font-sans text-stone-500 font-normal">
                   <span>₹{prod.price.toLocaleString("en-IN")}</span>
                   {prod.originalPrice && (
-                    <span className="line-through text-stone-400 text-xs 4k:text-sm font-normal">
+                    <span className="line-through text-stone-400 text-xs 3xl:text-sm 4k:text-base font-normal">
                       ₹{prod.originalPrice.toLocaleString("en-IN")}
                     </span>
                   )}

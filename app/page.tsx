@@ -7,6 +7,7 @@ import { TulsiHeroBanner } from "@/components/home/TulsiHeroBanner";
 import { TulsiBestSellersSection } from "@/components/home/TulsiBestSellersSection";
 import { DiscoverOurProductsSection } from "@/components/home/DiscoverOurProductsSection";
 import { TulsiFaqAndProvenance } from "@/components/home/TulsiFaqAndProvenance";
+import { CustomerTestimonialsSection } from "@/components/common/CustomerTestimonialsSection";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -57,19 +58,20 @@ export default function Home() {
 
             {/* SECTION: FAQ, Sacred Origin Pillars & Heritage Banner (Matching img1) */}
             <TulsiFaqAndProvenance />
+
+            {/* SECTION: Customer Testimonials & Reviews (Matching Image 2 Reference) */}
+            <CustomerTestimonialsSection category="tulsi" />
           </main>
-        </div>
 
-        {/* SECTION E: Footer */}
-        <div className="relative z-10 w-full">
+          {/* SECTION E: Footer */}
           <Footer />
+
+          {/* Global Cart Slideout Drawer */}
+          <CartDrawer />
+
+          {/* Mobile Sticky Bottom Navigation */}
+          <BottomNav />
         </div>
-
-        {/* Global Cart Slideout Drawer */}
-        <CartDrawer />
-
-        {/* Mobile Sticky Bottom Navigation */}
-        <BottomNav />
       </div>
     </CartProvider>
   );

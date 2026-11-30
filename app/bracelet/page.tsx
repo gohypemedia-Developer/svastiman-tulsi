@@ -7,6 +7,7 @@ import { BraceletHeroBanner } from "@/components/bracelet/BraceletHeroBanner";
 import { BraceletBestSellersSection } from "@/components/bracelet/BraceletBestSellersSection";
 import { BraceletDiscoverProductsSection } from "@/components/bracelet/BraceletDiscoverProductsSection";
 import { BraceletFaqAndProvenance } from "@/components/bracelet/BraceletFaqAndProvenance";
+import { CustomerTestimonialsSection } from "@/components/common/CustomerTestimonialsSection";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -57,6 +58,9 @@ export default function BraceletPage() {
 
             {/* 4th Section: FAQ, Four Pillars & Editorial Banner */}
             <BraceletFaqAndProvenance />
+
+            {/* 5th Section: Dedicated Gemstone Bracelet Customer Testimonials */}
+            <CustomerTestimonialsSection category="bracelet" />
           </main>
 
           {/* Footer */}
