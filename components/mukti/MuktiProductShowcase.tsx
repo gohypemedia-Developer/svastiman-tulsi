@@ -3,9 +3,12 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ProductInfoAccordions } from "@/components/products/ProductInfoAccordions";
 import {
   Heart,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   X,
   ShieldCheck,
 } from "lucide-react";
@@ -42,25 +45,7 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
         id: "main",
         label: "Overview",
         src: "/images/mukti/products/prod_1_mukhi_silver_silk.jpg",
-        alt: "Rare 1 Mukhi Nepali Rudraksha with 925 sterling silver cap on cream silk",
-      },
-      {
-        id: "cap",
-        label: "Silver Capping",
-        src: "/images/mukti/products/prod_1_mukhi_silver.jpg",
-        alt: "Intricate hand-engraved 925 sterling silver cap detail",
-      },
-      {
-        id: "locule",
-        label: "X-Ray Chamber",
-        src: "/images/mukti/1_mukhi_nepali_rudraksha.jpg",
-        alt: "Digital radiography certificate confirming single natural seed locule",
-      },
-      {
-        id: "altar",
-        label: "Sacred Altar",
-        src: "/images/mukti/mukti_hero_rudraksha_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva Murti and consecrated diya",
+        alt: "Rare 1 Mukhi Nepali Rudraksha with 925 sterling silver cap",
       },
     ],
     details: {
@@ -87,24 +72,6 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
         src: "/images/mukti/products/prod_rudraksha_108_mala_silk.jpg",
         alt: "Consecrated 108 Nepali Rudraksha Mahamala on warm silk with antique cylinder barrel",
       },
-      {
-        id: "knots",
-        label: "Brahmagranthi",
-        src: "/images/mukti/products/prod_rudraksha_chambers.jpg",
-        alt: "Detail of sacred Brahmagranthi knots between natural Rudraksha beads",
-      },
-      {
-        id: "model",
-        label: "Devotional Wear",
-        src: "/images/mukti/category_rudraksha.jpg",
-        alt: "Devotee wearing genuine consecrated Himalayan Nepali Rudraksha Mala",
-      },
-      {
-        id: "altar",
-        label: "Sacred Altar",
-        src: "/images/mukti/mukti_hero_rudraksha_shiva.jpg",
-        alt: "Consecrated Rudraksha altar display with Lord Shiva",
-      },
     ],
     details: {
       ref: "MKT02",
@@ -129,24 +96,6 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
         label: "Overview",
         src: "/images/mukti/products/prod_rudraksha_om_bracelet_silk.jpg",
         alt: "Siddha Rudraksha Om Bracelet with golden Om medallion on cream silk",
-      },
-      {
-        id: "om",
-        label: "Om Medallion",
-        src: "/images/mukti/products/prod_shiva_om_talisman.jpg",
-        alt: "Engraved brass Om sacred talisman charm",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/mukti/category_gemstone_bracelets.jpg",
-        alt: "Devotee wrist wear view of sacred beads",
-      },
-      {
-        id: "altar",
-        label: "Sacred Altar",
-        src: "/images/mukti/mukti_hero_rudraksha_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva",
       },
     ],
     details: {
@@ -174,24 +123,6 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
         src: "/images/mukti/products/prod_7chakra_bracelet_silk.jpg",
         alt: "7 Chakra Rudraksha Energy Bracelet on pure silk",
       },
-      {
-        id: "detail",
-        label: "Crystals Detail",
-        src: "/images/mukti/products/prod_7chakra_bracelet.jpg",
-        alt: "7 natural healing gemstones paired with genuine Rudraksha seeds",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/mukti/category_gemstone_bracelets.jpg",
-        alt: "Wrist wear view in warm light",
-      },
-      {
-        id: "altar",
-        label: "Sacred Altar",
-        src: "/images/mukti/mukti_hero_rudraksha_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva",
-      },
     ],
     details: {
       ref: "MKT04",
@@ -218,24 +149,6 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
         src: "/images/mukti/products/prod_gauri_shankar_silk.jpg",
         alt: "Rare naturally joined Gauri Shankar Himalayan Rudraksha on silk",
       },
-      {
-        id: "detail",
-        label: "Joint Texture",
-        src: "/images/mukti/products/prod_gauri_shankar.jpg",
-        alt: "Macro view of natural seam uniting twin Rudraksha seeds",
-      },
-      {
-        id: "model",
-        label: "Model Wear",
-        src: "/images/mukti/category_rudraksha.jpg",
-        alt: "Devotee wearing genuine sacred rudraksha",
-      },
-      {
-        id: "altar",
-        label: "Sacred Altar",
-        src: "/images/mukti/mukti_hero_rudraksha_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva",
-      },
     ],
     details: {
       ref: "MKT05",
@@ -260,24 +173,6 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
         label: "Overview",
         src: "/images/mukti/products/prod_7_mukhi_mahalaxmi_silk.jpg",
         alt: "7 Mukhi Nepali Mahalaxmi Rudraksha on cream silk with 925 silver cap",
-      },
-      {
-        id: "clefts",
-        label: "7 Facets",
-        src: "/images/mukti/products/prod_7_mukhi_mahalaxmi.jpg",
-        alt: "Macro view of seven natural deep mukhi fissures",
-      },
-      {
-        id: "model",
-        label: "Model Wear",
-        src: "/images/mukti/category_rudraksha.jpg",
-        alt: "Devotee wearing genuine sacred rudraksha",
-      },
-      {
-        id: "altar",
-        label: "Sacred Altar",
-        src: "/images/mukti/mukti_hero_rudraksha_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva",
       },
     ],
     details: {
@@ -304,24 +199,6 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
         src: "/images/mukti/products/prod_shiva_trishul_talisman_silk.jpg",
         alt: "Shiva Trishul & Damru sacred pendant with genuine Nepali Rudraksha beads",
       },
-      {
-        id: "detail",
-        label: "Trishul Craft",
-        src: "/images/mukti/products/prod_braided_om_rudraksha_silk.jpg",
-        alt: "Detail of antique silver finish Trishul talisman",
-      },
-      {
-        id: "model",
-        label: "Model Wear",
-        src: "/images/mukti/category_rudraksha.jpg",
-        alt: "Devotee wearing genuine sacred rudraksha",
-      },
-      {
-        id: "altar",
-        label: "Sacred Altar",
-        src: "/images/mukti/mukti_hero_rudraksha_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva",
-      },
     ],
     details: {
       ref: "MKT07",
@@ -346,24 +223,6 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
         label: "Overview",
         src: "/images/mukti/products/prod_tigereye_rudraksha_silk.jpg",
         alt: "Golden Tiger Eye combined with energized Rudraksha beads on silk",
-      },
-      {
-        id: "detail",
-        label: "Beads Detail",
-        src: "/images/mukti/products/prod_tigereye_bracelet.jpg",
-        alt: "Golden chatoyant tiger eye quartz and natural rudraksha beads",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/mukti/category_gemstone_bracelets.jpg",
-        alt: "Model wearing protective wrist talisman",
-      },
-      {
-        id: "altar",
-        label: "Sacred Altar",
-        src: "/images/mukti/mukti_hero_rudraksha_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva",
       },
     ],
     details: {
@@ -391,24 +250,6 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
         src: "/images/mukti/products/prod_braided_om_rudraksha_silk.jpg",
         alt: "Hand-braided black silk cord with energized Nepali Rudraksha and Om charm",
       },
-      {
-        id: "detail",
-        label: "Braid Detail",
-        src: "/images/mukti/products/prod_rudraksha_braided.jpg",
-        alt: "Macro view of master braided threadwork and silver accents",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/mukti/category_gemstone_bracelets.jpg",
-        alt: "Wrist wear view of braided talisman",
-      },
-      {
-        id: "altar",
-        label: "Sacred Altar",
-        src: "/images/mukti/mukti_hero_rudraksha_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva",
-      },
     ],
     details: {
       ref: "MKT09",
@@ -421,6 +262,31 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
     description:
       "Masterfully hand-braided with durable sacred silk thread, uniting a collector-grade Nepali Rudraksha with a solid Om medallion charm. Features an adjustable sliding knot for custom, comfortable fit on any wrist.",
     isBracelet: true,
+  },
+  MKT10: {
+    sku: "MKT10",
+    name: "Natural Rudraksha & Tulsi Japa Mala",
+    price: 1199,
+    originalPrice: 1799,
+    image: "/images/new_rudraksha_tulsi.jpg",
+    gallery: [
+      {
+        id: "main",
+        label: "Overview",
+        src: "/images/new_rudraksha_tulsi.jpg",
+        alt: "Natural Rudraksha & Tulsi Japa Mala",
+      },
+    ],
+    details: {
+      ref: "MKT10",
+      structure: "108 Beads Combo",
+      beadSize: "7.0mm Round",
+      material: "Himalayan Rudraksha & Vrindavan Tulsi",
+      deity: "Lord Shiva & Shri Krishna",
+      madeIn: "Nepal & Vrindavan",
+    },
+    description:
+      "A sacred pairing of authentic Himalayan Rudraksha and natural Vrindavan Tulsi Japa Mala, crafted for daily mantra meditation, inner peace, and spiritual harmony.",
   },
 };
 
@@ -479,42 +345,26 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
       {/* SECTION 1: LUXURY PRODUCT SHOWCASE (Matching Image 1)                     */}
       {/* ========================================================================= */}
       <section id="product-showcase" className="w-full pt-6 sm:pt-10 3xl:pt-14 4k:pt-18 pb-16 sm:pb-24 3xl:pb-28 4k:pb-36">
-        <div className="max-w-[1240px] 3xl:max-w-[1720px] 4k:max-w-[2200px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-14 4k:px-16">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* 2-COLUMN LUXURY SHOWCASE (50/50 Balanced matching Image 1) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 xl:gap-20 3xl:gap-24 4k:gap-28 items-start">
 
-            {/* LEFT COLUMN: PRODUCT MEDIA GALLERY */}
-            <div className="flex flex-col gap-4">
+            {/* LEFT COLUMN: PRODUCT MEDIA GALLERY (Sticky on scroll) */}
+            <div className="lg:sticky lg:top-6 flex flex-col-reverse sm:flex-row gap-3.5 items-start">
 
-              {/* Clean Square Main Image Container */}
-              <div
-                onClick={() => setLightboxOpen(true)}
-                className="relative aspect-square w-full rounded-none overflow-hidden bg-white border border-[#E8E2D5] cursor-pointer group shadow-2xs"
-              >
-                <Image
-                  src={product.gallery[selectedIdx]?.src || product.image}
-                  alt={product.gallery[selectedIdx]?.alt || product.name}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center transition-all duration-500 group-hover:scale-[1.02]"
-                />
-              </div>
-
-              {/* Exact 4 Square Thumbnails Row Directly Below */}
-              <div className="grid grid-cols-4 gap-2 sm:gap-3 3xl:gap-4 4k:gap-5">
+              {/* Vertical Thumbnails on Left */}
+              <div className="grid grid-cols-4 sm:flex sm:flex-col gap-2.5 w-full sm:w-20 shrink-0">
                 {product.gallery.map((view, idx) => {
                   const isActive = selectedIdx === idx;
                   return (
                     <button
                       key={view.id}
                       onClick={() => setSelectedIdx(idx)}
-                      className={`relative aspect-square overflow-hidden bg-white transition-all cursor-pointer text-left focus:outline-none ${
-                        isActive
-                          ? "border-2 border-[#122E46]"
-                          : "border border-[#E8E2D5] opacity-75 hover:opacity-100"
-                      }`}
+                      className={`relative aspect-square w-full overflow-hidden bg-white transition-all cursor-pointer text-left focus:outline-none ${isActive
+                        ? "border-2 border-[#122E46]"
+                        : "border border-[#E8E2D5] opacity-75 hover:opacity-100"
+                        }`}
                       title={view.label}
                       aria-label={`Select ${view.label}`}
                     >
@@ -528,6 +378,48 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
                     </button>
                   );
                 })}
+              </div>
+
+              {/* Clean Square Main Image Container */}
+              <div
+                onClick={() => setLightboxOpen(true)}
+                className="relative aspect-square max-h-[75vh] w-full flex-1 rounded-none overflow-hidden bg-white border border-[#E8E2D5] cursor-pointer group shadow-2xs"
+              >
+                <Image
+                  src={product.gallery[selectedIdx]?.src || product.image}
+                  alt={product.gallery[selectedIdx]?.alt || product.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center transition-all duration-500 group-hover:scale-[1.02]"
+                />
+
+                {product.gallery.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedIdx((prev) => (prev - 1 + product.gallery.length) % product.gallery.length);
+                      }}
+                      aria-label="Previous image"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-10 p-1.5 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] hover:scale-110 transition-transform cursor-pointer"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedIdx((prev) => (prev + 1) % product.gallery.length);
+                      }}
+                      aria-label="Next image"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-10 p-1.5 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] hover:scale-110 transition-transform cursor-pointer"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </>
+                )}
               </div>
             </div>
 
@@ -554,9 +446,8 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
                       image: product.image,
                     })
                   }
-                  className={`p-2 min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors cursor-pointer ${
-                    isSaved ? "text-rose-600" : "text-stone-400 hover:text-[#122E46]"
-                  }`}
+                  className={`p-2 min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors cursor-pointer ${isSaved ? "text-rose-600" : "text-stone-400 hover:text-[#122E46]"
+                    }`}
                   title={isSaved ? "Remove from Wishlist" : "Add to Wishlist"}
                   aria-label="Wishlist"
                 >
@@ -593,11 +484,10 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
                             setSelectedSize(opt.id);
                             setSizeDropdownOpen(false);
                           }}
-                          className={`w-full px-3.5 py-2 text-left text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-between ${
-                            selectedSize === opt.id
-                              ? "bg-[#F5F2EB] text-[#122E46] font-semibold"
-                              : "text-stone-700 hover:bg-[#FAF8F5]"
-                          }`}
+                          className={`w-full px-3.5 py-2 text-left text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-between ${selectedSize === opt.id
+                            ? "bg-[#F5F2EB] text-[#122E46] font-semibold"
+                            : "text-stone-700 hover:bg-[#FAF8F5]"
+                            }`}
                         >
                           <span>{opt.label}</span>
                         </button>
@@ -666,9 +556,8 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
                 >
                   <span>Description</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${
-                      descOpen ? "rotate-180" : ""
-                    }`}
+                    className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${descOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 
@@ -689,9 +578,8 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
                 >
                   <span>Details</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${
-                      detailsOpen ? "rotate-180" : ""
-                    }`}
+                    className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${detailsOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 
@@ -741,6 +629,8 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
                   </div>
                 )}
               </div>
+
+              <ProductInfoAccordions />
 
             </div>
           </div>

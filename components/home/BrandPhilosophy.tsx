@@ -1,135 +1,146 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 export function BrandPhilosophy() {
+  const storyRef = useRef<HTMLElement>(null);
+  const [storyVisible, setStoryVisible] = useState(false);
+
+  useEffect(() => {
+    const el = storyRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStoryVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const storyWords = ["The", "Story", "of", "Svastiman"];
+
   return (
     <div className="w-full bg-[#FAF8F5] text-[#122E46] select-none">
 
       {/* ========================================================================= */}
-      {/* SECTION 1: FULL-PAGE HERO BANNER (IMAGE ACROSS FULL PAGE WITH OVERLAY TEXT) */}
-      {/* ========================================================================= */}
-      <section className="relative w-full h-[68vh] sm:h-[78vh] lg:h-[calc(100vh-108px)] 3xl:h-[calc(100vh-120px)] 4k:h-[calc(100vh-136px)] min-h-[500px] sm:min-h-[580px] lg:min-h-[660px] max-h-[880px] 3xl:max-h-none 4k:max-h-none flex items-center justify-center overflow-hidden bg-[#122E46] select-none">
-        {/* Background Hero Image - Full Page Bleed */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/about_hero_banner_2k.jpg"
-            alt="Sacred Rudraksha mala, Shiva medallion, sanctified tulsi leaves, brass diya, and ancient temple"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center scale-[1.02] transition-transform duration-1000"
-          />
-          {/* Multi-layered luxury overlays: dark gradient vignettes for flawless text legibility while keeping visual elements vibrant */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/45 z-10 pointer-events-none" />
-          <div
-            className="absolute inset-0 z-10 pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(circle at center, rgba(0, 0, 0, 0.15) 0%, transparent 65%, rgba(0, 0, 0, 0.55) 100%)",
-            }}
-          />
-        </div>
-
-        {/* Hero Content Overlaid Directly on Top of the Banner */}
-        <div className="relative z-20 w-full max-w-[1240px] 3xl:max-w-[1720px] 4k:max-w-[2200px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-14 4k:px-16 text-center flex flex-col items-center justify-center pt-6 pb-8 sm:pb-12">
-          {/* Main Headline */}
-          <h1
-            className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-[68px] xl:text-[76px] 3xl:text-[84px] 4k:text-[96px] font-normal text-white leading-[1.12] sm:leading-[1.08] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] max-w-4xl 4k:max-w-6xl mb-4 sm:mb-6"
-            style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
-          >
-            Rooted in Tradition. <br className="hidden sm:inline" />
-            <span className="italic font-normal text-[#F4E8D4]">Crafted for Today.</span>
-          </h1>
-
-          {/* Subtitle / Brand Description */}
-          <p className="text-xs sm:text-sm md:text-base lg:text-[17px] 3xl:text-xl 4k:text-2xl text-white/95 font-sans font-light tracking-wide leading-relaxed max-w-xl sm:max-w-2xl 3xl:max-w-3xl 4k:max-w-4xl mx-auto drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
-            Reviving the sacred heritage of ancient Indian devotions. Crafted with authentic materials, sanctified wood, and deep devotion.
-          </p>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
       {/* SECTION 2: A STORY ROOTED IN HERITAGE (2-COLUMN EDITORIAL)                 */}
       {/* ========================================================================= */}
-      <section id="story" className="py-12 sm:py-16 lg:py-20 3xl:py-24 4k:py-32">
+      <section ref={storyRef} id="story" className="py-10 sm:py-12 lg:py-14">
         <div className="max-w-[1240px] 3xl:max-w-[1720px] 4k:max-w-[2200px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-14 4k:px-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-16 3xl:gap-20 4k:gap-24 items-center">
 
-            {/* Left Column: Portrait Model Wear Photo */}
+            {/* Left Column: Portrait Model Wear Photo with Clip-Path Reveal */}
             <div className="md:col-span-5 flex justify-center md:justify-start">
-              <div className="relative aspect-[3/4] w-full max-w-[320px] sm:max-w-[360px] md:max-w-full overflow-hidden bg-[#FAF8F5] border border-[#E8E2D5] shadow-xs">
+              <div
+                className="relative aspect-square w-full max-w-[300px] sm:max-w-[340px] md:max-w-[360px] overflow-hidden bg-[#FAF8F5] border border-[#E8E2D5] shadow-xs transition-[clip-path,transform] duration-1000 ease-out"
+                style={{
+                  clipPath: storyVisible ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)",
+                }}
+              >
                 <Image
-                  src="/images/products/tulsi/t01_model_wear.jpg"
-                  alt="Devotee wearing genuine Vrindavan Tulsi Kanthi Mala"
+                  src="/images/about_story.jpg"
+                  alt="The Story of Svastiman"
                   fill
+                  unoptimized
                   sizes="(max-width: 768px) 360px, 450px"
-                  className="object-cover object-center"
+                  className={`object-cover object-center transition-transform duration-1000 ease-out ${
+                    storyVisible ? "scale-100" : "scale-110"
+                  }`}
                 />
               </div>
             </div>
 
-            {/* Right Column: Story Narrative & Monograph Quote */}
+            {/* Right Column: Story Narrative with Staggered Heading & Slide-Up Text */}
             <div className="md:col-span-7 space-y-4 sm:space-y-5 3xl:space-y-8 4k:space-y-10">
               <div>
                 <h2
-                  className="font-serif text-2xl sm:text-3xl lg:text-4xl xl:text-[42px] 3xl:text-5xl 4k:text-[60px] font-normal text-[#122E46] leading-tight 4k:leading-[1.18] tracking-tight"
+                  className="font-serif text-2xl sm:text-3xl lg:text-4xl xl:text-[42px] 3xl:text-5xl 4k:text-[60px] font-normal text-[#122E46] leading-tight 4k:leading-[1.18] tracking-tight flex flex-wrap gap-x-2.5"
                   style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
                 >
-                  A Story Rooted <span className="italic font-normal">in Sacred Heritage.</span>
+                  {storyWords.map((word, idx) => (
+                    <span
+                      key={word}
+                      className={`inline-block transition-all duration-700 ease-out ${
+                        word === "Svastiman" ? "italic font-normal" : ""
+                      } ${storyVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+                      style={{ transitionDelay: `${idx * 100}ms` }}
+                    >
+                      {word}
+                    </span>
+                  ))}
                 </h2>
               </div>
 
-              <div className="space-y-3 sm:space-y-4 3xl:space-y-5 4k:space-y-6 text-xs sm:text-[13px] 3xl:text-lg 4k:text-[22px] text-stone-600 font-sans leading-relaxed 3xl:leading-[1.75] 4k:leading-[1.8]">
+              <div
+                className={`space-y-4 sm:space-y-5 text-sm sm:text-base md:text-lg 3xl:text-xl text-stone-600 font-sans leading-relaxed transition-all duration-700 ease-out ${
+                  storyVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+                }`}
+                style={{ transitionDelay: "350ms" }}
+              >
                 <p>
-                  Svastimān began with a humble vision: to rekindle our connection with the living traditions of sacred Indian devotion in a modern, distracted world.
+                  Svastiman was born from a simple thought: sacred things deserve understanding, respect and authenticity.
                 </p>
                 <p>
-                  Born in holy Braj Dham, our journey follows ancient craftsmanship, sourcing naturally seasoned Vrindavan Tulsi wood and Himalayan botanicals, treated only with sacred oils and generational reverence.
+                  In a world where everything is becoming a trend, we believe some traditions should remain rooted in their original meaning.
                 </p>
               </div>
-
-              {/* Monograph Quote Callout Box */}
-              <div className="p-4 sm:p-5 3xl:p-6 4k:p-8 bg-[#F5F2EB]/70 border border-[#E2DEC9] rounded-none">
-                <p
-                  className="font-serif text-xs sm:text-sm 3xl:text-lg 4k:text-[22px] text-[#122E46] italic font-normal leading-relaxed 3xl:leading-[1.7] 4k:leading-[1.75]"
-                  style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
-                >
-                  &ldquo;Tulsi is not just a sacred wood—it is the divine presence of holy devotion.&rdquo;
-                </p>
-              </div>
-
-              {/* Two Key Metrics */}
-              <div className="grid grid-cols-2 gap-4 sm:gap-8 3xl:gap-12 4k:gap-16 pt-2 3xl:pt-4 4k:pt-6 border-t border-[#E8E2D5]">
-                <div>
-                  <span
-                    className="block font-serif text-xl sm:text-2xl 3xl:text-4xl 4k:text-5xl text-[#122E46] font-normal 4k:mb-2"
-                    style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
-                  >
-                    100%
-                  </span>
-                  <span className="text-[11px] sm:text-xs 3xl:text-base 4k:text-lg text-stone-600 font-sans 4k:leading-normal">
-                    Pure Braj Vrindavan Wood
-                  </span>
-                </div>
-
-                <div>
-                  <span
-                    className="block font-serif text-xl sm:text-2xl 3xl:text-4xl 4k:text-5xl text-[#122E46] font-normal 4k:mb-2"
-                    style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
-                  >
-                    0%
-                  </span>
-                  <span className="text-[11px] sm:text-xs 3xl:text-base 4k:text-lg text-stone-600 font-sans 4k:leading-normal">
-                    Artificial Wax or Dyes
-                  </span>
-                </div>
-              </div>
-
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 3: EVERY ELEMENT CARRIES A STORY                                  */}
+      {/* ========================================================================= */}
+      <section className="py-12 sm:py-16 border-t border-[#E8E2D5] bg-white">
+        <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8 sm:mb-10">
+            <h2
+              className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#122E46] tracking-tight mb-2"
+              style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
+            >
+              Every Element Carries a Story
+            </h2>
+            <p className="text-xs sm:text-sm md:text-base text-stone-600 font-sans">
+              From sacred traditions to the natural beauty of crystals.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
+            {[
+              { title: "Tulsi", image: "/images/about_tulsi.jpg", href: "/tulsi" },
+              { title: "Rudraksha", image: "/images/about_rudraksha.jpg", href: "/mukti" },
+              { title: "Crystals", image: "/images/about_crystals.jpg", href: "/bracelet" },
+            ].map((item) => (
+              <Link key={item.title} href={item.href} className="group block">
+                <div className="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-[#FAF8F5] shadow-sm mb-3">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 640px) 100vw, 33vw"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <h3
+                  className="font-serif text-base sm:text-lg text-[#122E46] group-hover:text-[#7A6242] transition-colors font-medium"
+                  style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
+                >
+                  {item.title}
+                </h3>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

@@ -74,24 +74,6 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
         src: "/images/mukti/products/prod_rudraksha_108_mala_silk.jpg",
         alt: "Consecrated 108 Nepali Rudraksha Mahamala on warm silk with antique cylinder barrel",
       },
-      {
-        id: "knots",
-        label: "Brahmagranthi",
-        src: "/images/mukti/products/prod_rudraksha_chambers.jpg",
-        alt: "Detail of sacred Brahmagranthi knots between natural Rudraksha beads",
-      },
-      {
-        id: "model",
-        label: "Devotional Wear",
-        src: "/images/mukti/category_rudraksha.jpg",
-        alt: "Devotee wearing genuine consecrated Himalayan Nepali Rudraksha Mala",
-      },
-      {
-        id: "altar",
-        label: "Sacred Altar",
-        src: "/images/mukti/mukti_hero_rudraksha_shiva.jpg",
-        alt: "Consecrated Rudraksha altar display with Lord Shiva",
-      },
     ],
     details: {
       ref: "MKT02",
@@ -106,16 +88,16 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
   },
   MKT03: {
     sku: "MKT03",
-    name: "Siddha Rudraksha Om Bracelet",
-    price: 2199,
-    originalPrice: 2799,
-    image: "/images/mukti/products/prod_rudraksha_om_bracelet_silk.jpg",
+    name: "Natural Rudraksha & Tulsi Japa Mala",
+    price: 1199,
+    originalPrice: 1799,
+    image: "/images/new_rudraksha_tulsi.jpg",
     gallery: [
       {
         id: "main",
         label: "Overview",
-        src: "/images/mukti/products/prod_rudraksha_om_bracelet_silk.jpg",
-        alt: "Siddha Rudraksha Om Bracelet with golden Om medallion on cream silk",
+        src: "/images/new_rudraksha_tulsi.jpg",
+        alt: "Natural Rudraksha and Tulsi Japa Mala combo",
       },
       {
         id: "om",
@@ -214,7 +196,7 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
       {
         id: "model",
         label: "Model Wear",
-        src: "/images/mukti/category_rudraksha.jpg",
+        src: "/images/mukti/lookbook_noface.jpg",
         alt: "Devotee wearing genuine sacred rudraksha",
       },
       {
@@ -257,7 +239,7 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
       {
         id: "model",
         label: "Model Wear",
-        src: "/images/mukti/category_rudraksha.jpg",
+        src: "/images/mukti/lookbook_noface.jpg",
         alt: "Devotee wearing genuine sacred rudraksha",
       },
       {
@@ -300,7 +282,7 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
       {
         id: "model",
         label: "Model Wear",
-        src: "/images/mukti/category_rudraksha.jpg",
+        src: "/images/mukti/lookbook_noface.jpg",
         alt: "Devotee wearing genuine sacred rudraksha",
       },
       {

@@ -5,6 +5,7 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { CartProvider } from "@/context/CartContext";
 import { TulsiT01Showcase } from "@/components/products/TulsiT01Showcase";
+import { YouMayAlsoLikeSection } from "@/components/products/YouMayAlsoLikeSection";
 import { CustomerTestimonialsSection } from "@/components/common/CustomerTestimonialsSection";
 
 interface PageProps {
@@ -35,6 +36,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
         <Navbar />
         <main className="flex-1">
           <TulsiT01Showcase productSku={sku} />
+          <YouMayAlsoLikeSection />
           <CustomerTestimonialsSection category="tulsi" />
         </main>
         <Footer />

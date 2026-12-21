@@ -6,6 +6,8 @@ import Link from "next/link";
 import {
   Heart,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   X,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
@@ -33,31 +35,31 @@ const PRODUCT_CATALOG: Record<string, ProductCatalogItem> = {
     sku: "T01",
     name: "Tulsi Radha Krishan Kanthi Mala",
     price: 399,
-    image: "/images/products/tulsi/tulsi_01.jpg",
+    image: "/images/new_tulsi_v2.jpg",
     gallery: [
       {
         id: "main",
         label: "Overview",
-        src: "/images/products/tulsi/tulsi_01.jpg",
+        src: "/images/new_tulsi_v2.jpg",
         alt: "Tulsi Radha Krishan Kanthi Mala Main View",
       },
       {
         id: "pendant",
-        label: "Pendant Detail",
+        label: "Medallion Detail",
         src: "/images/products/tulsi/t01_pendant_detail.jpg",
-        alt: "Radha Krishna antique medallion and 2.5mm bead detail",
+        alt: "Close-up of Shri Radha Krishna devotional medallion",
       },
       {
         id: "lock",
-        label: "Lock Craft",
+        label: "Lock & Knot",
         src: "/images/products/tulsi/t01_lock_knot_detail.jpg",
-        alt: "Traditional barrel screw clasp and cotton knot detail",
+        alt: "Traditional brass barrel clasp and cotton cord knotting",
       },
       {
-        id: "model",
-        label: "Model Wear",
-        src: "/images/products/tulsi/t01_model_wear.jpg",
-        alt: "Devotee model wearing genuine Vrindavan Tulsi Kanthi Mala",
+        id: "lifestyle",
+        label: "Lifestyle",
+        src: "/images/products/tulsi/t01_lifestyle.jpg",
+        alt: "Devotee wearing Tulsi Kanthi Mala",
       },
     ],
     details: {
@@ -75,31 +77,13 @@ const PRODUCT_CATALOG: Record<string, ProductCatalogItem> = {
     sku: "T02",
     name: "Shri Ram Naam Patta Tulsi Mala",
     price: 449,
-    image: "/images/products/tulsi/tulsi_02.jpg",
+    image: "/images/new_tulsi_japa.jpg",
     gallery: [
       {
         id: "main",
         label: "Overview",
-        src: "/images/products/tulsi/tulsi_02.jpg",
+        src: "/images/new_tulsi_japa.jpg",
         alt: "Shri Ram Naam Patta Tulsi Mala Main View",
-      },
-      {
-        id: "detail",
-        label: "Carved Leaf Detail",
-        src: "/images/origin/know_tulsi_wood.jpg",
-        alt: "Detailed texture of hand-carved sacred holy basil leaf beads",
-      },
-      {
-        id: "lock",
-        label: "Lock Craft",
-        src: "/images/products/tulsi/t01_lock_knot_detail.jpg",
-        alt: "Traditional barrel screw clasp and sacred knot detail",
-      },
-      {
-        id: "model",
-        label: "Model Wear",
-        src: "/images/products/tulsi/t01_model_wear.jpg",
-        alt: "Devotee model wearing Vrindavan Tulsi Kanthi Mala",
       },
     ],
     details: {
@@ -117,31 +101,13 @@ const PRODUCT_CATALOG: Record<string, ProductCatalogItem> = {
     sku: "T03",
     name: "Radha Krishna Pendant Tulsi Mala",
     price: 399,
-    image: "/images/products/tulsi/tulsi_03.jpg",
+    image: "/images/new_radha_krishna.jpg",
     gallery: [
       {
         id: "main",
         label: "Overview",
-        src: "/images/products/tulsi/tulsi_03.jpg",
+        src: "/images/new_radha_krishna.jpg",
         alt: "Radha Krishna Pendant Tulsi Mala Main View",
-      },
-      {
-        id: "pendant",
-        label: "Medallion Detail",
-        src: "/images/products/tulsi/t01_pendant_detail.jpg",
-        alt: "Close-up of Shri Radha Krishna devotional medallion",
-      },
-      {
-        id: "lock",
-        label: "Lock Craft",
-        src: "/images/products/tulsi/t01_lock_knot_detail.jpg",
-        alt: "Traditional barrel screw clasp detail",
-      },
-      {
-        id: "model",
-        label: "Model Wear",
-        src: "/images/products/tulsi/t01_model_wear.jpg",
-        alt: "Devotee wearing sanctified Tulsi mala",
       },
     ],
     details: {
@@ -167,24 +133,6 @@ const PRODUCT_CATALOG: Record<string, ProductCatalogItem> = {
         src: "/images/products/tulsi/tulsi_04.jpg",
         alt: "Vrindavan Cylindrical Tulsi Mala Main View",
       },
-      {
-        id: "beads",
-        label: "Cylindrical Beads",
-        src: "/images/products/tulsi/t01_beads_macro.jpg",
-        alt: "Macro cylindrical wood grain detail",
-      },
-      {
-        id: "lock",
-        label: "Lock Craft",
-        src: "/images/products/tulsi/t01_lock_knot_detail.jpg",
-        alt: "Traditional barrel screw clasp detail",
-      },
-      {
-        id: "model",
-        label: "Model Wear",
-        src: "/images/products/tulsi/t01_model_wear.jpg",
-        alt: "Devotee wearing cylindrical Tulsi mala",
-      },
     ],
     details: {
       ref: "T04",
@@ -208,24 +156,6 @@ const PRODUCT_CATALOG: Record<string, ProductCatalogItem> = {
         label: "Overview",
         src: "/images/products/tulsi/tulsi_05.jpg",
         alt: "Natural Round Beads Tulsi Mala Main View",
-      },
-      {
-        id: "detail",
-        label: "Round Beads Detail",
-        src: "/images/origin/know_tulsi_wood.jpg",
-        alt: "Prominent 7.5mm round natural beads detail",
-      },
-      {
-        id: "lock",
-        label: "Lock Craft",
-        src: "/images/products/tulsi/t01_lock_knot_detail.jpg",
-        alt: "Traditional lock and knot detail",
-      },
-      {
-        id: "model",
-        label: "Model Wear",
-        src: "/images/products/tulsi/t01_model_wear.jpg",
-        alt: "Model wear view of round beads Tulsi mala",
       },
     ],
     details: {
@@ -251,24 +181,6 @@ const PRODUCT_CATALOG: Record<string, ProductCatalogItem> = {
         src: "/images/products/tulsi/tulsi_06.jpg",
         alt: "Traditional Braj Kanthi Mala Main View",
       },
-      {
-        id: "detail",
-        label: "Beads Detail",
-        src: "/images/products/tulsi/t01_beads_macro.jpg",
-        alt: "4.5mm round natural wood beads",
-      },
-      {
-        id: "lock",
-        label: "Lock Craft",
-        src: "/images/products/tulsi/t01_lock_knot_detail.jpg",
-        alt: "Traditional barrel clasp detail",
-      },
-      {
-        id: "model",
-        label: "Model Wear",
-        src: "/images/products/tulsi/t01_model_wear.jpg",
-        alt: "Model wear view of Braj Kanthi Mala",
-      },
     ],
     details: {
       ref: "T06",
@@ -292,18 +204,6 @@ const PRODUCT_CATALOG: Record<string, ProductCatalogItem> = {
         label: "Overview",
         src: "/images/products/tulsi/tulsi_07.jpg",
         alt: "Radha Krishna Barrel Lock Tulsi Mala Main View",
-      },
-      {
-        id: "detail",
-        label: "Lock Craft",
-        src: "/images/products/tulsi/t01_lock_knot_detail.jpg",
-        alt: "Traditional brass barrel screw clasp and sacred knot detail",
-      },
-      {
-        id: "model",
-        label: "Model Wear",
-        src: "/images/products/tulsi/t01_model_wear.jpg",
-        alt: "Devotee model wearing Vrindavan Tulsi Kanthi Mala",
       },
     ],
     details: {
@@ -329,18 +229,6 @@ const PRODUCT_CATALOG: Record<string, ProductCatalogItem> = {
         src: "/images/products/tulsi/tulsi_08.jpg",
         alt: "Shyam Kund Dark Wood Radha Krishna Mala Main View",
       },
-      {
-        id: "detail",
-        label: "Wood Texture",
-        src: "/images/origin/know_tulsi_wood.jpg",
-        alt: "Aged dark Vrindavan holy basil heartwood texture",
-      },
-      {
-        id: "model",
-        label: "Model Wear",
-        src: "/images/products/tulsi/t01_model_wear.jpg",
-        alt: "Model wear view of sacred dark wood Tulsi Mala",
-      },
     ],
     details: {
       ref: "T08",
@@ -364,18 +252,6 @@ const PRODUCT_CATALOG: Record<string, ProductCatalogItem> = {
         label: "Overview",
         src: "/images/products/tulsi/tulsi_09_japa_beads.jpg",
         alt: "108 Beads Vrindavan Tulsi Japa Mala Main View",
-      },
-      {
-        id: "detail",
-        label: "Brahmagranthi Knots",
-        src: "/images/editorial/editorial_5_japa_mala.jpg",
-        alt: "Handcrafted 108 beads Vrindavan Tulsi Japa Mala with golden tassel",
-      },
-      {
-        id: "model",
-        label: "Model Wear",
-        src: "/images/products/tulsi/t01_model_wear.jpg",
-        alt: "Devotee holding sacred Japa contemplation mala",
       },
     ],
     details: {
@@ -411,6 +287,7 @@ export function TulsiT01Showcase({ productSku = "T01" }: { productSku?: string }
   // Accordion state: Description and Details open by default (BVLGARI style)
   const [descOpen, setDescOpen] = useState(true);
   const [detailsOpen, setDetailsOpen] = useState(true);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(null);
 
   const { addToCart, openCart, isInWishlist, toggleWishlist } = useCart();
   const isSaved = isInWishlist(product.sku);
@@ -436,38 +313,23 @@ export function TulsiT01Showcase({ productSku = "T01" }: { productSku?: string }
       {/* SECTION 1: LUXURY PRODUCT SHOWCASE (Matching Image 1)                     */}
       {/* ========================================================================= */}
       <section id="product-showcase" className="w-full pt-6 sm:pt-10 3xl:pt-14 4k:pt-18 pb-16 sm:pb-24 3xl:pb-28 4k:pb-36">
-        <div className="max-w-[1240px] 3xl:max-w-[1720px] 4k:max-w-[2200px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-14 4k:px-16">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* BVLGARI-STYLE 2-COLUMN LUXURY SHOWCASE (50/50 Balanced) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 xl:gap-20 3xl:gap-24 4k:gap-28 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-            {/* LEFT COLUMN: PRODUCT MEDIA GALLERY */}
-            <div className="flex flex-col gap-4">
+            {/* LEFT COLUMN: PRODUCT MEDIA GALLERY (Sticky on scroll) */}
+            <div className="lg:col-span-6 lg:sticky lg:top-6 flex flex-col-reverse sm:flex-row gap-3.5 items-start">
 
-              {/* Clean Square Main Image Container (Zero overlays, Zero AI watermarks) */}
-              <div
-                onClick={() => setLightboxOpen(true)}
-                className="relative aspect-square w-full rounded-none overflow-hidden bg-white border border-[#E8E2D5] cursor-pointer group"
-              >
-                <Image
-                  src={product.gallery[selectedIdx]?.src || product.image}
-                  alt={product.gallery[selectedIdx]?.alt || product.name}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center transition-all duration-500 group-hover:scale-[1.02]"
-                />
-              </div>
-
-              {/* Exact 4 Square Thumbnails Row Directly Below */}
-              <div className="grid grid-cols-4 gap-2 sm:gap-3 3xl:gap-4 4k:gap-5">
+              {/* Vertical Thumbnails on Left */}
+              <div className="grid grid-cols-4 sm:flex sm:flex-col gap-2.5 w-full sm:w-20 shrink-0">
                 {product.gallery.map((view, idx) => {
                   const isActive = selectedIdx === idx;
                   return (
                     <button
                       key={view.id}
                       onClick={() => setSelectedIdx(idx)}
-                      className={`relative aspect-square overflow-hidden bg-white transition-all cursor-pointer text-left focus:outline-none ${isActive
+                      className={`relative aspect-square w-full overflow-hidden bg-white transition-all cursor-pointer text-left focus:outline-none ${isActive
                         ? "border-2 border-[#122E46]"
                         : "border border-[#E8E2D5] opacity-75 hover:opacity-100"
                         }`}
@@ -485,15 +347,57 @@ export function TulsiT01Showcase({ productSku = "T01" }: { productSku?: string }
                   );
                 })}
               </div>
+
+              {/* Clean Main Image Container */}
+              <div
+                onClick={() => setLightboxOpen(true)}
+                className="relative aspect-square max-h-[75vh] w-full flex-1 rounded-none overflow-hidden bg-white border border-[#E8E2D5] cursor-pointer group"
+              >
+                <Image
+                  src={product.gallery[selectedIdx]?.src || product.image}
+                  alt={product.gallery[selectedIdx]?.alt || product.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center transition-all duration-500 group-hover:scale-[1.02]"
+                />
+
+                {product.gallery.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedIdx((prev) => (prev - 1 + product.gallery.length) % product.gallery.length);
+                      }}
+                      aria-label="Previous image"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-10 p-1.5 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] hover:scale-110 transition-transform cursor-pointer"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedIdx((prev) => (prev + 1) % product.gallery.length);
+                      }}
+                      aria-label="Next image"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-10 p-1.5 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] hover:scale-110 transition-transform cursor-pointer"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
 
             {/* RIGHT COLUMN: PRODUCT INFO & LUXURY HIERARCHY */}
-            <div className="flex flex-col space-y-5 sm:space-y-6 pt-1 lg:pt-2">
+            <div className="lg:col-span-6 flex flex-col space-y-5 sm:space-y-6 pt-1 lg:pt-2">
 
               {/* 1. TITLE & WISHLIST HEART */}
               <div className="flex items-start justify-between gap-3">
                 <h1
-                  className="text-xl sm:text-2xl lg:text-3xl 3xl:text-4xl 4k:text-5xl font-normal tracking-[0.04em] sm:tracking-[0.06em] text-[#122E46] uppercase leading-snug"
+                  className="text-2xl sm:text-3xl lg:text-4xl 3xl:text-5xl font-normal tracking-[0.04em] sm:tracking-[0.06em] text-[#122E46] uppercase leading-snug"
                   style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
                 >
                   {product.name}
@@ -618,8 +522,11 @@ export function TulsiT01Showcase({ productSku = "T01" }: { productSku?: string }
                 </button>
 
                 {descOpen && (
-                  <div className="pt-2 4k:pt-3 text-xs 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
+                  <div className="pt-2 4k:pt-3 text-sm sm:text-[15px] 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
                     <p>{product.description}</p>
+                    <p className="text-xs sm:text-sm text-[#122E46] font-medium">
+                      100% Natural Vrindavan Tulsi Wood • Handcrafted • Authenticity Certified
+                    </p>
                   </div>
                 )}
               </div>
@@ -640,7 +547,7 @@ export function TulsiT01Showcase({ productSku = "T01" }: { productSku?: string }
                 </button>
 
                 {detailsOpen && (
-                  <div className="pt-4 4k:pt-6 grid grid-cols-2 sm:grid-cols-3 gap-y-4 sm:gap-y-5 4k:gap-y-7 gap-x-3 sm:gap-x-4 4k:gap-x-6 text-xs 3xl:text-base 4k:text-lg font-sans">
+                  <div className="pt-4 4k:pt-6 grid grid-cols-2 sm:grid-cols-3 gap-y-4 sm:gap-y-5 4k:gap-y-7 gap-x-3 sm:gap-x-4 4k:gap-x-6 text-sm sm:text-[15px] 3xl:text-base 4k:text-lg font-sans">
                     {/* Row 1 */}
                     <div>
                       <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 block mb-1 font-normal">
@@ -687,6 +594,51 @@ export function TulsiT01Showcase({ productSku = "T01" }: { productSku?: string }
                   </div>
                 )}
               </div>
+
+              {/* 7. ADDITIONAL INFO ACCORDIONS */}
+              {[
+                {
+                  q: "Delivery and Shipping",
+                  a: "Free insured delivery across India. Orders are dispatched within 24–48 hours and typically arrive in 3–5 business days.",
+                },
+                {
+                  q: "Handling & Care",
+                  a: "Keep away from harsh soaps, perfumes, and extreme heat. Wipe gently with a soft dry cloth to preserve the natural Tulsi wood.",
+                },
+                {
+                  q: "What is the Energising (Pran Pratishta) ritual?",
+                  a: "Before wearing, chant 'Om Namo Bhagavate Vasudevaya' or the Maha Mantra with pure devotion to awaken spiritual alignment.",
+                },
+                {
+                  q: "Return and replacement?",
+                  a: "Easy 7-day replacement or return for any damaged or incorrect item in its original packaging.",
+                },
+                {
+                  q: "Need help? Chat with us",
+                  a: "Reach us at concierge@svastiman.com or call +91 9810395588 for any product or order assistance.",
+                },
+              ].map((item, idx) => {
+                const isOpen = openFaqIdx === idx;
+                return (
+                  <div key={item.q} className="border-b border-[#E8E2D5] py-3.5">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                      className="w-full flex items-center justify-between text-left text-sm sm:text-[15px] font-sans font-medium text-[#122E46] cursor-pointer"
+                    >
+                      <span>{item.q}</span>
+                      <span className="text-lg font-light text-stone-500 ml-3">
+                        {isOpen ? "−" : "+"}
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <p className="pt-2 text-xs sm:text-sm text-stone-600 font-sans leading-relaxed">
+                        {item.a}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
 
             </div>
           </div>

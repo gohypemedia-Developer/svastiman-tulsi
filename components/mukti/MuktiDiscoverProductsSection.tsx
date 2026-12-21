@@ -56,7 +56,7 @@ const MUKTI_DISCOVER_PRODUCTS: MuktiDiscoverProduct[] = [
   },
   {
     id: "disc-mkt-05",
-    sku: "MKT05",
+    sku: "MKT07",
     name: "Silver Capped Shiva Trishul Talisman",
     price: 3899,
     originalPrice: 4799,
@@ -65,7 +65,7 @@ const MUKTI_DISCOVER_PRODUCTS: MuktiDiscoverProduct[] = [
   },
   {
     id: "disc-mkt-06",
-    sku: "MKT06",
+    sku: "MKT05",
     name: "Gauri Shankar Shiva-Shakti Rudraksha",
     price: 14200,
     originalPrice: 16500,
@@ -74,7 +74,7 @@ const MUKTI_DISCOVER_PRODUCTS: MuktiDiscoverProduct[] = [
   },
   {
     id: "disc-mkt-07",
-    sku: "MKT07",
+    sku: "MKT06",
     name: "7 Mukhi Nepali Mahalaxmi Pendant",
     price: 6499,
     originalPrice: 7999,

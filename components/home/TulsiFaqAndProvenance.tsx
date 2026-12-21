@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { HomeTestimonialsSection } from "@/components/home/HomeTestimonialsSection";
 import Link from "next/link";
 import { Plus, Minus } from "lucide-react";
 
@@ -111,6 +112,8 @@ export function TulsiFaqAndProvenance({
       </section>
 
       {/* ========================================================================= */}
+      <HomeTestimonialsSection />
+
       {/* SECTION 2: THE FOUR PILLARS OF TULSI SACRED ORIGIN                        */}
       {/* ========================================================================= */}
       <section id="authenticity" className="w-full py-12 sm:py-24 3xl:py-28 4k:py-36 bg-[#FAF8F5]">

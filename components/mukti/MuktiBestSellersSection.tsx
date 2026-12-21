@@ -11,7 +11,7 @@ const MUKTI_EDITORIAL_STORIES = [
   {
     id: "story-1",
     title: "Sacred Daily Wear",
-    image: "/images/mukti/category_rudraksha.jpg",
+    image: "/images/mukti/lookbook_noface.jpg",
     alt: "Devotee wearing sanctified Nepali Rudraksha in temple courtyard",
   },
   {

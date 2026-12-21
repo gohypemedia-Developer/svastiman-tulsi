@@ -32,12 +32,12 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
     name: "Amazonite : Stone of Courage & Truth",
     price: 899,
     originalPrice: 1299,
-    image: "/images/bracelets/bracelet_amazonite.jpg",
+    image: "/images/new_amazonite.jpg",
     gallery: [
       {
         id: "main",
         label: "Pedestal View",
-        src: "/images/bracelets/bracelet_amazonite.jpg",
+        src: "/images/new_amazonite.jpg",
         alt: "Amazonite : Stone of Courage & Truth with delicate dried florals",
       },
       {
@@ -93,12 +93,12 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
     name: "Amazonite : Stone of Courage & Truth",
     price: 899,
     originalPrice: 1299,
-    image: "/images/bracelets/bracelet_amazonite.jpg",
+    image: "/images/new_amazonite.jpg",
     gallery: [
       {
         id: "main",
         label: "Pedestal View",
-        src: "/images/bracelets/bracelet_amazonite.jpg",
+        src: "/images/new_amazonite.jpg",
         alt: "Amazonite : Stone of Courage & Truth with delicate dried florals",
       },
       {
@@ -154,12 +154,12 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
     name: "7 Chakra Multi-Stone Energy Bracelet",
     price: 2499,
     originalPrice: 3199,
-    image: "/images/bracelets/bracelet_7chakra.jpg",
+    image: "/images/new_7chakra.jpg",
     gallery: [
       {
         id: "main",
         label: "Overview",
-        src: "/images/bracelets/bracelet_7chakra.jpg",
+        src: "/images/new_7chakra.jpg",
         alt: "7 Chakra Multi-Stone Energy Bracelet on beige stone with dried florals",
       },
       {

@@ -4,10 +4,13 @@ import React from "react";
 import { CartProvider } from "@/context/CartContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { TulsiHeroBanner } from "@/components/home/TulsiHeroBanner";
-import { TulsiBestSellersSection } from "@/components/home/TulsiBestSellersSection";
-import { DiscoverOurProductsSection } from "@/components/home/DiscoverOurProductsSection";
-import { TulsiFaqAndProvenance } from "@/components/home/TulsiFaqAndProvenance";
-import { CustomerTestimonialsSection } from "@/components/common/CustomerTestimonialsSection";
+import { ShopByCollectionSection } from "@/components/home/ShopByCollectionSection";
+import { HomeNewArrivalsSection } from "@/components/home/HomeNewArrivalsSection";
+import { HomeMidBannerSection } from "@/components/home/HomeMidBannerSection";
+import { TrustPillarsSection } from "@/components/home/TrustPillarsSection";
+import { HomeBestSellersSection } from "@/components/home/HomeBestSellersSection";
+import { HomeFeaturedCollectionSection } from "@/components/home/HomeFeaturedCollectionSection";
+import { HomeTestimonialsSection } from "@/components/home/HomeTestimonialsSection";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -41,22 +44,17 @@ export default function Home() {
           {/* SECTION A: Header Navbar */}
           <Navbar />
 
-          {/* Main Content: Hero Banner + Best Sellers Grid */}
+          {/* Main Content: Hero Banner + Shop by Collection */}
           <main className="flex-1 space-y-0">
             {/* SECTION B: Hero Banner */}
             <TulsiHeroBanner />
-
-            {/* SECTION C & D: Lookbook Cards + Best Seller Products Grid */}
-            <TulsiBestSellersSection />
-
-            {/* SECTION: Discover Our Products Grid (Matching Reference Image 1 & 2) */}
-            <DiscoverOurProductsSection />
-
-            {/* SECTION: FAQ, Sacred Origin Pillars & Heritage Banner (Matching img1) */}
-            <TulsiFaqAndProvenance />
-
-            {/* SECTION: Customer Testimonials & Reviews (Matching Image 2 Reference) */}
-            <CustomerTestimonialsSection category="tulsi" />
+            <ShopByCollectionSection />
+            <HomeNewArrivalsSection />
+            <HomeMidBannerSection />
+            <HomeBestSellersSection />
+            <HomeFeaturedCollectionSection />
+            <TrustPillarsSection />
+            <HomeTestimonialsSection />
           </main>
 
           {/* SECTION E: Footer */}

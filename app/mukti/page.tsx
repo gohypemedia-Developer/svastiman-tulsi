@@ -54,9 +54,6 @@ export default function MuktiPage() {
 
             {/* 4th Section: FAQ, Four Pillars & Editorial Banner (Rooted in Source. Honored by Hand.) */}
             <MuktiFaqAndProvenance />
-
-            {/* 5th Section: Dedicated Mukti Rudraksha Customer Testimonials */}
-            <CustomerTestimonialsSection category="mukti" />
           </main>
 
           {/* Footer */}

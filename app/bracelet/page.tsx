@@ -54,9 +54,6 @@ export default function BraceletPage() {
 
             {/* 4th Section: FAQ, Four Pillars & Editorial Banner */}
             <BraceletFaqAndProvenance />
-
-            {/* 5th Section: Dedicated Gemstone Bracelet Customer Testimonials */}
-            <CustomerTestimonialsSection category="bracelet" />
           </main>
 
           {/* Footer */}

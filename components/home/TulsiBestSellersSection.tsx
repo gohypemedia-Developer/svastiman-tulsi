@@ -303,8 +303,8 @@ export function TulsiBestSellersSection() {
                 {/* Minimalist gradient vignette with title - visible on hover/tap */}
                 <div
                   className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-300 flex flex-col justify-end p-3.5 sm:p-4 4k:p-6 pointer-events-none ${activeStoryId === story.id
-                      ? "opacity-100"
-                      : "opacity-0 group-hover:opacity-100"
+                    ? "opacity-100"
+                    : "opacity-0 group-hover:opacity-100"
                     }`}
                 >
                   <h4 className="text-xs sm:text-[13px] 3xl:text-base 4k:text-lg font-sans font-medium text-white tracking-wide drop-shadow-sm">

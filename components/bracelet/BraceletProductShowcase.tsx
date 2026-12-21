@@ -3,9 +3,12 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ProductInfoAccordions } from "@/components/products/ProductInfoAccordions";
 import {
   Heart,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   X,
   ShieldCheck,
   Sparkles,
@@ -54,24 +57,6 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
         src: "/images/bracelets/bracelet_amazonite.jpg",
         alt: "Amazonite : Stone of Courage & Truth with delicate dried florals",
       },
-      {
-        id: "lifestyle",
-        label: "Sacred Altar",
-        src: "/images/bracelets/bracelet_hero_amazonite_shiva.jpg",
-        alt: "Amazonite stone bracelet with Lord Shiva and warm temple light",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/bracelets/bracelet_wear_lifestyle.jpg",
-        alt: "Model wearing natural Amazonite crystal gemstone bracelet in sunlight",
-      },
-      {
-        id: "macro",
-        label: "Crystal Texture",
-        src: "/images/bracelets/amazonite.jpg",
-        alt: "Macro crystalline texture of genuine untreated Amazonite beads",
-      },
     ],
     details: {
       ref: "B-46",
@@ -115,24 +100,6 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
         src: "/images/bracelets/bracelet_amazonite.jpg",
         alt: "Amazonite : Stone of Courage & Truth with delicate dried florals",
       },
-      {
-        id: "lifestyle",
-        label: "Sacred Altar",
-        src: "/images/bracelets/bracelet_hero_amazonite_shiva.jpg",
-        alt: "Amazonite stone bracelet with Lord Shiva and warm temple light",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/bracelets/bracelet_wear_lifestyle.jpg",
-        alt: "Model wearing natural Amazonite crystal gemstone bracelet in sunlight",
-      },
-      {
-        id: "macro",
-        label: "Crystal Texture",
-        src: "/images/bracelets/amazonite.jpg",
-        alt: "Macro crystalline texture of genuine untreated Amazonite beads",
-      },
     ],
     details: {
       ref: "B-46",
@@ -168,31 +135,13 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
     name: "7 Chakra Multi-Stone Energy Bracelet",
     price: 2499,
     originalPrice: 3199,
-    image: "/images/bracelets/bracelet_7chakra.jpg",
+    image: "/images/new_7chakra.jpg",
     gallery: [
       {
         id: "main",
         label: "Overview",
-        src: "/images/bracelets/bracelet_7chakra.jpg",
+        src: "/images/new_7chakra.jpg",
         alt: "7 Chakra Multi-Stone Energy Bracelet on beige stone with dried florals",
-      },
-      {
-        id: "detail",
-        label: "Crystals Detail",
-        src: "/images/bracelets/7chakra.jpg",
-        alt: "7 natural healing gemstones arranged by chakra spectrum",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/bracelets/bracelet_wear_lifestyle.jpg",
-        alt: "Model wearing multi-crystal chakra alignment bracelet",
-      },
-      {
-        id: "ambient",
-        label: "Altar Display",
-        src: "/images/bracelets/bracelet_hero_amazonite_shiva.jpg",
-        alt: "Sacred altar display with brass Shiva idol and diya",
       },
     ],
     details: {
@@ -219,24 +168,6 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
         src: "/images/bracelets/bracelet_lapislazuli.jpg",
         alt: "Royal deep blue Lapis Lazuli bracelet with golden pyrite flecks",
       },
-      {
-        id: "detail",
-        label: "Mineral Detail",
-        src: "/images/bracelets/lapislazuli.jpg",
-        alt: "Macro crystalline view of deep blue lapis with golden pyrite specks",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/bracelets/bracelet_wear_lifestyle.jpg",
-        alt: "Model wearing natural gemstone bracelets in sunlight",
-      },
-      {
-        id: "ambient",
-        label: "Altar Display",
-        src: "/images/bracelets/bracelet_hero_amazonite_shiva.jpg",
-        alt: "Sacred gemstone altar display",
-      },
     ],
     details: {
       ref: "BRC03",
@@ -261,24 +192,6 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
         label: "Overview",
         src: "/images/bracelets/bracelet_tigereye.jpg",
         alt: "Chatoyant golden Tiger Eye beaded bracelet with dried pampas grass",
-      },
-      {
-        id: "detail",
-        label: "Chatoyant Texture",
-        src: "/images/bracelets/tigereye.jpg",
-        alt: "Macro view of golden-amber silky optical chatoyancy",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/bracelets/bracelet_wear_lifestyle.jpg",
-        alt: "Model wearing Tiger Eye gemstone bracelet",
-      },
-      {
-        id: "ambient",
-        label: "Altar Display",
-        src: "/images/bracelets/bracelet_hero_amazonite_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva",
       },
     ],
     details: {
@@ -305,24 +218,6 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
         src: "/images/bracelets/bracelet_amethyst.jpg",
         alt: "Vibrant purple Amethyst beaded bracelet with dried lavender",
       },
-      {
-        id: "detail",
-        label: "Violet Quartz",
-        src: "/images/bracelets/amethyst.jpg",
-        alt: "Macro view of natural purple Amethyst crystal beads",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/bracelets/bracelet_wear_lifestyle.jpg",
-        alt: "Model wearing Amethyst crystal bracelet",
-      },
-      {
-        id: "ambient",
-        label: "Altar Display",
-        src: "/images/bracelets/bracelet_hero_amazonite_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva",
-      },
     ],
     details: {
       ref: "BRC05",
@@ -347,24 +242,6 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
         label: "Overview",
         src: "/images/bracelets/bracelet_rosequartz.jpg",
         alt: "Natural soft blush pink Rose Quartz bracelet with dried florals",
-      },
-      {
-        id: "detail",
-        label: "Heart Crystal",
-        src: "/images/bracelets/rosequartz.jpg",
-        alt: "Macro view of translucent pink rose quartz beads",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/bracelets/bracelet_wear_lifestyle.jpg",
-        alt: "Model wearing Rose Quartz bracelet",
-      },
-      {
-        id: "ambient",
-        label: "Altar Display",
-        src: "/images/bracelets/bracelet_hero_amazonite_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva",
       },
     ],
     details: {
@@ -391,24 +268,6 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
         src: "/images/bracelets/bracelet_blackonyx.jpg",
         alt: "Glossy obsidian Black Onyx bracelet on beige stone with dried florals",
       },
-      {
-        id: "detail",
-        label: "Onyx Texture",
-        src: "/images/bracelets/blackonyx.jpg",
-        alt: "Macro view of high-polish obsidian black onyx beads",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/bracelets/bracelet_wear_lifestyle.jpg",
-        alt: "Model wearing protective gemstone bracelet",
-      },
-      {
-        id: "ambient",
-        label: "Altar Display",
-        src: "/images/bracelets/bracelet_hero_amazonite_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva",
-      },
     ],
     details: {
       ref: "BRC07",
@@ -434,24 +293,6 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
         src: "/images/bracelets/bracelet_citrine.jpg",
         alt: "Honey amber Citrine gemstone bracelet with dried florals",
       },
-      {
-        id: "detail",
-        label: "Solar Crystal",
-        src: "/images/bracelets/citrine.jpg",
-        alt: "Macro view of luminous golden citrine crystal beads",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/bracelets/bracelet_wear_lifestyle.jpg",
-        alt: "Model wearing Citrine prosperity bracelet",
-      },
-      {
-        id: "ambient",
-        label: "Altar Display",
-        src: "/images/bracelets/bracelet_hero_amazonite_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva",
-      },
     ],
     details: {
       ref: "BRC08",
@@ -476,24 +317,6 @@ export const BRACELET_CATALOG: Record<string, BraceletCatalogItem> = {
         label: "Overview",
         src: "/images/bracelets/bracelet_greenaventurine.jpg",
         alt: "Emerald green aventurine gemstone bracelet with dried florals",
-      },
-      {
-        id: "detail",
-        label: "Forest Quartz",
-        src: "/images/bracelets/greenaventurine.jpg",
-        alt: "Macro view of green aventurine with shimmering mica platelets",
-      },
-      {
-        id: "wear",
-        label: "Wrist Wear",
-        src: "/images/bracelets/bracelet_wear_lifestyle.jpg",
-        alt: "Model wearing Green Aventurine bracelet",
-      },
-      {
-        id: "ambient",
-        label: "Altar Display",
-        src: "/images/bracelets/bracelet_hero_amazonite_shiva.jpg",
-        alt: "Sacred altar display with Lord Shiva",
       },
     ],
     details: {
@@ -560,42 +383,26 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
       {/* SECTION 1: LUXURY PRODUCT SHOWCASE (Matching Image 1)                     */}
       {/* ========================================================================= */}
       <section id="product-showcase" className="w-full pt-6 sm:pt-10 3xl:pt-14 4k:pt-18 pb-16 sm:pb-24 3xl:pb-28 4k:pb-36">
-        <div className="max-w-[1240px] 3xl:max-w-[1720px] 4k:max-w-[2200px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-14 4k:px-16">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* 2-COLUMN LUXURY SHOWCASE (50/50 Balanced matching Image 1) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 xl:gap-20 3xl:gap-24 4k:gap-28 items-start">
 
-            {/* LEFT COLUMN: PRODUCT MEDIA GALLERY */}
-            <div className="flex flex-col gap-4">
+            {/* LEFT COLUMN: PRODUCT MEDIA GALLERY (Sticky on scroll) */}
+            <div className="lg:sticky lg:top-6 flex flex-col-reverse sm:flex-row gap-3.5 items-start">
 
-              {/* Clean Square Main Image Container */}
-              <div
-                onClick={() => setLightboxOpen(true)}
-                className="relative aspect-square w-full rounded-none overflow-hidden bg-white border border-[#E8E2D5] cursor-pointer group shadow-2xs"
-              >
-                <Image
-                  src={product.gallery[selectedIdx]?.src || product.image}
-                  alt={product.gallery[selectedIdx]?.alt || product.name}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center transition-all duration-500 group-hover:scale-[1.02]"
-                />
-              </div>
-
-              {/* Exact 4 Square Thumbnails Row Directly Below */}
-              <div className="grid grid-cols-4 gap-2 sm:gap-3 3xl:gap-4 4k:gap-5">
+              {/* Vertical Thumbnails on Left */}
+              <div className="grid grid-cols-4 sm:flex sm:flex-col gap-2.5 w-full sm:w-20 shrink-0">
                 {product.gallery.map((view, idx) => {
                   const isActive = selectedIdx === idx;
                   return (
                     <button
                       key={view.id}
                       onClick={() => setSelectedIdx(idx)}
-                      className={`relative aspect-square overflow-hidden bg-white transition-all cursor-pointer text-left focus:outline-none ${
-                        isActive
-                          ? "border-2 border-[#122E46]"
-                          : "border border-[#E8E2D5] opacity-75 hover:opacity-100"
-                      }`}
+                      className={`relative aspect-square w-full overflow-hidden bg-white transition-all cursor-pointer text-left focus:outline-none ${isActive
+                        ? "border-2 border-[#122E46]"
+                        : "border border-[#E8E2D5] opacity-75 hover:opacity-100"
+                        }`}
                       title={view.label}
                       aria-label={`Select ${view.label}`}
                     >
@@ -609,6 +416,48 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                     </button>
                   );
                 })}
+              </div>
+
+              {/* Clean Square Main Image Container */}
+              <div
+                onClick={() => setLightboxOpen(true)}
+                className="relative aspect-square max-h-[75vh] w-full flex-1 rounded-none overflow-hidden bg-white border border-[#E8E2D5] cursor-pointer group shadow-2xs"
+              >
+                <Image
+                  src={product.gallery[selectedIdx]?.src || product.image}
+                  alt={product.gallery[selectedIdx]?.alt || product.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center transition-all duration-500 group-hover:scale-[1.02]"
+                />
+
+                {product.gallery.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedIdx((prev) => (prev - 1 + product.gallery.length) % product.gallery.length);
+                      }}
+                      aria-label="Previous image"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-10 p-1.5 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] hover:scale-110 transition-transform cursor-pointer"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedIdx((prev) => (prev + 1) % product.gallery.length);
+                      }}
+                      aria-label="Next image"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-10 p-1.5 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] hover:scale-110 transition-transform cursor-pointer"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </>
+                )}
               </div>
             </div>
 
@@ -635,9 +484,8 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                       image: product.image,
                     })
                   }
-                  className={`p-2 min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors cursor-pointer ${
-                    isSaved ? "text-rose-600" : "text-stone-400 hover:text-[#122E46]"
-                  }`}
+                  className={`p-2 min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors cursor-pointer ${isSaved ? "text-rose-600" : "text-stone-400 hover:text-[#122E46]"
+                    }`}
                   title={isSaved ? "Remove from Wishlist" : "Add to Wishlist"}
                   aria-label="Wishlist"
                 >
@@ -674,11 +522,10 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                             setSelectedSize(opt.id);
                             setSizeDropdownOpen(false);
                           }}
-                          className={`w-full px-3.5 py-2 text-left text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-between ${
-                            selectedSize === opt.id
-                              ? "bg-[#F5F2EB] text-[#122E46] font-semibold"
-                              : "text-stone-700 hover:bg-[#FAF8F5]"
-                          }`}
+                          className={`w-full px-3.5 py-2 text-left text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-between ${selectedSize === opt.id
+                            ? "bg-[#F5F2EB] text-[#122E46] font-semibold"
+                            : "text-stone-700 hover:bg-[#FAF8F5]"
+                            }`}
                         >
                           <span>SIZE {opt.short}</span>
                           <span className="text-[10px] text-stone-400 font-normal">
@@ -750,9 +597,8 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                 >
                   <span>Description</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${
-                      descOpen ? "rotate-180" : ""
-                    }`}
+                    className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${descOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 
@@ -773,9 +619,8 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                 >
                   <span>Details</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${
-                      detailsOpen ? "rotate-180" : ""
-                    }`}
+                    className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${detailsOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 
@@ -826,6 +671,8 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                 )}
               </div>
 
+              <ProductInfoAccordions />
+
               {/* 7. ACCORDION 3: HOW TO WEAR & USE (From Client Sheet) */}
               {product.howToWear && (
                 <div className="border-b border-[#E8E2D5] pb-4">
@@ -837,9 +684,8 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                   >
                     <span>How to Wear &amp; Intention</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${
-                        wearOpen ? "rotate-180" : ""
-                      }`}
+                      className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${wearOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
@@ -862,9 +708,8 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                   >
                     <span>Cleansing &amp; Care Instructions</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${
-                        careOpen ? "rotate-180" : ""
-                      }`}
+                      className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${careOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
@@ -892,9 +737,8 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                   >
                     <span>Charging Ritual &amp; Full Moon Reset</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${
-                        chargeOpen ? "rotate-180" : ""
-                      }`}
+                      className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${chargeOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
@@ -922,9 +766,8 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                   >
                     <span>Gems Guarantee &amp; Authenticity Report</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${
-                        guaranteeOpen ? "rotate-180" : ""
-                      }`}
+                      className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${guaranteeOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 

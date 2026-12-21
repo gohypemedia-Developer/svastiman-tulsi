@@ -15,14 +15,18 @@ import {
   ChevronDown,
   Heart,
   ArrowRight,
+  Package,
+  CreditCard,
+  ShieldCheck,
+  FileCheck,
 } from "lucide-react";
 
 const POPULAR_SUGGESTIONS = [
   "TULSI KANTHI MALA 1 ROUND",
-  "TULSI RADHA KRISHAN KANTHI MALA (T01)",
-  "100% NATURAL TULSI WOOD",
-  "VRINDAVAN BRAJ ORIGIN",
-  "AUTHENTICITY LAB CERTIFIED",
+  "AMAZONITE HEALING BRACELET",
+  "MUKTI CONSECRATED MAHAMALA",
+  "7 CHAKRA MULTI-STONE BRACELET",
+  "1 MUKHI NEPALI RUDRAKSHA",
 ];
 
 const MUKTI_POPULAR_SUGGESTIONS = [
@@ -152,18 +156,35 @@ export function Navbar() {
 
   const isMuktiPage = pathname.startsWith("/mukti");
   const isBraceletPage = pathname.startsWith("/bracelet");
-  const isHomePage = pathname === "/" || pathname === "/mukti" || pathname === "/bracelet";
+  const isHomePage = pathname === "/" || pathname === "/tulsi" || pathname === "/mukti" || pathname === "/bracelet" || pathname === "/about";
   const isTransparent = isHomePage && !isScrolled && !mobileMenuOpen;
 
   const currentAnnouncements = isMuktiPage
     ? MUKTI_ANNOUNCEMENTS
     : isBraceletPage
-    ? BRACELET_ANNOUNCEMENTS
-    : ANNOUNCEMENTS;
+      ? BRACELET_ANNOUNCEMENTS
+      : ANNOUNCEMENTS;
   const currentPopularSuggestions = isMuktiPage ? MUKTI_POPULAR_SUGGESTIONS : POPULAR_SUGGESTIONS;
 
   // Surface appropriate product in search overlay
-  const demoProductList = isMuktiPage ? [DEMO_PRODUCT_MUKTI, DEMO_PRODUCT_T01] : [DEMO_PRODUCT_T01];
+  const demoProductList = [
+    { ...DEMO_PRODUCT_T01, image: "/images/new_tulsi.jpg", href: "/products/tulsi/t-01" },
+    {
+      id: "bracelet-b46",
+      name: "AMAZONITE HEALING BRACELET (B-46)",
+      price: 799,
+      image: "/images/new_amazonite.jpg",
+      href: "/bracelet/b-46",
+    },
+    { ...DEMO_PRODUCT_MUKTI, image: "/images/new_mukti.jpg", href: "/mukti/mkt-02" },
+    {
+      id: "bracelet-brc02",
+      name: "7 CHAKRA MULTI-STONE BRACELET",
+      price: 699,
+      image: "/images/new_7chakra.jpg",
+      href: "/bracelet/brc-02",
+    },
+  ];
   const filteredProducts = demoProductList;
 
   // Dynamic suggestions matching sacred terms
@@ -175,6 +196,9 @@ export function Navbar() {
 
   // Client Presentation Demo: Navigation focused exclusively on Tulsi Mala T01
   const shopCategories = [
+    { name: "Tulsi", href: "/tulsi" },
+    { name: "Bracelet", href: "/bracelet" },
+    { name: "Mukti", href: "/mukti" },
     { name: "Tulsi Kanthi Mala 1 Round (T01)", href: "/products/tulsi/t-01" },
     { name: "Discover Product (T01)", href: "/#discover-product" },
     { name: "Principles to wear Tulsi", href: "/principles-to-wear-tulsi" },
@@ -220,18 +244,31 @@ export function Navbar() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isVisible ? "translate-y-0" : "-translate-y-full"
           }`}
       >
-        {/* Top Announcement Bar (Shown on non-home pages, or hidden on home hero to match AXELS reference) */}
-        {!isHomePage && (
-          <div className="w-full bg-[#FFEDE2] border-b border-[#E8DEC8]/60 text-[#122E46] h-7 sm:h-[28px] 4k:h-9 flex items-center overflow-hidden select-none">
-            <div className="animate-marquee flex items-center gap-12 text-[11px] sm:text-xs 4k:text-sm font-medium tracking-wide">
-              {[...currentAnnouncements, ...currentAnnouncements].map((item, idx) => (
-                <span key={idx} className="flex items-center gap-2 whitespace-nowrap">
-                  <span>{item}</span>
+        {/* Top Announcement Bar */}
+        <div className="w-full bg-[#122E46] border-b border-white/10 text-[#F7F5F0] h-7 sm:h-[28px] 4k:h-9 flex items-center overflow-hidden select-none">
+          <div className="animate-marquee flex items-center gap-12 text-[10px] sm:text-[11px] 4k:text-xs font-medium tracking-[0.18em] uppercase">
+            {[1, 2, 3].map((group) => (
+              <React.Fragment key={group}>
+                <span className="flex items-center gap-2 whitespace-nowrap">
+                  <Package className="w-3.5 h-3.5 stroke-[1.5]" />
+                  <span>FREE SHIPPING ACROSS INDIA</span>
                 </span>
-              ))}
-            </div>
+                <span className="flex items-center gap-2 whitespace-nowrap">
+                  <CreditCard className="w-3.5 h-3.5 stroke-[1.5]" />
+                  <span>CASH ON DELIVERY AVAILABLE</span>
+                </span>
+                <span className="flex items-center gap-2 whitespace-nowrap">
+                  <ShieldCheck className="w-3.5 h-3.5 stroke-[1.5]" />
+                  <span>LAB CERTIFIED CRYSTALS &amp; RUDRAKSHA</span>
+                </span>
+                <span className="flex items-center gap-2 whitespace-nowrap">
+                  <FileCheck className="w-3.5 h-3.5 stroke-[1.5]" />
+                  <span>BATCH TEST REPORT WITH EVERY ORDER</span>
+                </span>
+              </React.Fragment>
+            ))}
           </div>
-        )}
+        </div>
 
         {/* Main Navbar: Transparent overlay on home hero, solid white when scrolled or on other pages */}
         <div
@@ -256,7 +293,7 @@ export function Navbar() {
               </button>
 
               {/* Desktop Navigation */}
-              {isMuktiPage ? (
+              {false ? (
                 /* Mukti Page Specific Navigation (Matching suastiman.vercel.app Layout) */
                 <nav className="hidden lg:flex items-center gap-8 xl:gap-10 3xl:gap-12 4k:gap-14">
                   <Link
@@ -279,7 +316,6 @@ export function Navbar() {
                         }`}
                     >
                       <span>Shop</span>
-                      <ChevronDown className="w-3.5 h-3.5 4k:w-4 4k:h-4 transition-transform duration-200 group-hover:rotate-180 opacity-80" />
                     </Link>
 
                     {/* Dropdown Menu */}
@@ -308,7 +344,7 @@ export function Navbar() {
                     About Us
                   </Link>
                 </nav>
-              ) : isBraceletPage ? (
+              ) : false ? (
                 /* Bracelet Page Specific Navigation */
                 <nav className="hidden lg:flex items-center gap-8 xl:gap-10 3xl:gap-12 4k:gap-14">
                   <Link
@@ -361,18 +397,8 @@ export function Navbar() {
                   </Link>
                 </nav>
               ) : (
-                /* Standard Tulsi Website Navigation */
-                <nav className="hidden lg:flex items-center gap-8 xl:gap-10 3xl:gap-12 4k:gap-14">
-                  <Link
-                    href="/"
-                    className={`text-[14px] 3xl:text-[15px] 4k:text-[17px] font-sans font-medium tracking-wide transition-colors ${isTransparent
-                      ? "text-white hover:text-white/80"
-                      : "text-[#122E46] hover:text-[#C5A880]"
-                      }`}
-                  >
-                    Home
-                  </Link>
-
+                /* Default Desktop Navigation: Shop, Tulsi, Bracelet, Mukti */
+                <nav className="hidden lg:flex items-center gap-6 xl:gap-8 3xl:gap-10">
                   {/* Shop Dropdown */}
                   <div className="relative group">
                     <Link
@@ -383,7 +409,6 @@ export function Navbar() {
                         }`}
                     >
                       <span>Shop</span>
-                      <ChevronDown className="w-3.5 h-3.5 4k:w-4 4k:h-4 transition-transform duration-200 group-hover:rotate-180 opacity-80" />
                     </Link>
 
                     {/* Dropdown Menu */}
@@ -403,10 +428,52 @@ export function Navbar() {
                   </div>
 
                   <Link
+                    href="/tulsi"
+                    className={`relative text-[14px] 3xl:text-[15px] 4k:text-[17px] font-sans font-medium tracking-wide transition-colors ${pathname.startsWith("/tulsi")
+                      ? "after:content-[''] after:block after:w-4 after:h-[1px] after:bg-current/60 after:mx-auto after:mt-0.5"
+                      : ""
+                      } ${isTransparent
+                        ? "text-white hover:text-white/80"
+                        : "text-[#122E46] hover:text-[#C5A880]"
+                      }`}
+                  >
+                    Tulsi
+                  </Link>
+
+                  <Link
+                    href="/bracelet"
+                    className={`relative text-[14px] 3xl:text-[15px] 4k:text-[17px] font-sans font-medium tracking-wide transition-colors ${pathname.startsWith("/bracelet")
+                      ? "after:content-[''] after:block after:w-4 after:h-[1px] after:bg-current/60 after:mx-auto after:mt-0.5"
+                      : ""
+                      } ${isTransparent
+                        ? "text-white hover:text-white/80"
+                        : "text-[#122E46] hover:text-[#C5A880]"
+                      }`}
+                  >
+                    Bracelet
+                  </Link>
+
+                  <Link
+                    href="/mukti"
+                    className={`relative text-[14px] 3xl:text-[15px] 4k:text-[17px] font-sans font-medium tracking-wide transition-colors ${pathname.startsWith("/mukti")
+                      ? "after:content-[''] after:block after:w-4 after:h-[1px] after:bg-current/60 after:mx-auto after:mt-0.5"
+                      : ""
+                      } ${isTransparent
+                        ? "text-white hover:text-white/80"
+                        : "text-[#122E46] hover:text-[#C5A880]"
+                      }`}
+                  >
+                    Mukti
+                  </Link>
+
+                  <Link
                     href="/about"
-                    className={`text-[14px] 3xl:text-[15px] 4k:text-[17px] font-sans font-medium tracking-wide transition-colors ${isTransparent
-                      ? "text-white hover:text-white/80"
-                      : "text-[#122E46] hover:text-[#C5A880]"
+                    className={`relative text-[14px] 3xl:text-[15px] 4k:text-[17px] font-sans font-medium tracking-wide transition-colors ${pathname.startsWith("/about")
+                      ? "after:content-[''] after:block after:w-4 after:h-[1px] after:bg-current/60 after:mx-auto after:mt-0.5"
+                      : ""
+                      } ${isTransparent
+                        ? "text-white hover:text-white/80"
+                        : "text-[#122E46] hover:text-[#C5A880]"
                       }`}
                   >
                     About Us
@@ -431,76 +498,74 @@ export function Navbar() {
               </Link>
             </div>
 
-            {/* Right: Actions (Search, Account, Cart) matching AXELS reference typography & icons */}
+            {/* Right: Compact Icons */}
             <div
-              className={`flex-1 flex items-center justify-end gap-1.5 sm:gap-6 lg:gap-8 xl:gap-9 3xl:gap-11 4k:gap-12 transition-colors ${isTransparent ? "text-white" : "text-[#122E46]"
+              className={`flex-1 flex items-center justify-end gap-4 sm:gap-6 transition-colors ${isTransparent ? "text-white" : "text-[#122E46]"
                 }`}
             >
-              {/* Search */}
-              <button
-                onClick={() => setSearchOpen(!searchOpen)}
-                className={`flex items-center gap-1.5 4k:gap-2 p-2 min-h-[44px] min-w-[44px] justify-center transition-colors focus:outline-none cursor-pointer group ${isTransparent
-                  ? "text-white hover:text-white/80"
-                  : "text-[#122E46] hover:text-[#C5A880]"
-                  }`}
-                title="Search sacred collections"
-                aria-label="Search"
-              >
-                <Search className="w-[18px] h-[18px] 3xl:w-5 3xl:h-5 4k:w-6 4k:h-6 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                <span className="hidden sm:inline text-[14px] 3xl:text-[15px] 4k:text-[17px] font-sans font-medium tracking-wide">
-                  Search
-                </span>
-              </button>
+              <div className="flex items-center gap-1 sm:gap-1.5">
+                {/* Search */}
+                <button
+                  onClick={() => setSearchOpen(!searchOpen)}
+                  className={`flex items-center p-2 min-h-[44px] min-w-[40px] justify-center transition-colors focus:outline-none cursor-pointer group ${isTransparent
+                    ? "text-white hover:text-white/80"
+                    : "text-[#122E46] hover:text-[#C5A880]"
+                    }`}
+                  title="Search sacred collections"
+                  aria-label="Search"
+                >
+                  <Search className="w-[19px] h-[19px] 3xl:w-5 3xl:h-5 4k:w-6 4k:h-6 stroke-[1.8] group-hover:scale-105 transition-transform" />
+                </button>
 
-              {/* Account */}
-              <Link
-                href="/login"
-                className={`flex items-center gap-1.5 4k:gap-2 p-2 min-h-[44px] min-w-[44px] justify-center transition-colors group ${isTransparent
-                  ? "text-white hover:text-white/80"
-                  : "text-[#122E46] hover:text-[#C5A880]"
-                  }`}
-                title="Account"
-                aria-label="Account"
-              >
-                <User className="w-[18px] h-[18px] 3xl:w-5 3xl:h-5 4k:w-6 4k:h-6 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                <span className="hidden sm:inline text-[14px] 3xl:text-[15px] 4k:text-[17px] font-sans font-medium tracking-wide">
-                  Account
-                </span>
-              </Link>
+                {/* Account */}
+                <Link
+                  href="/login"
+                  className={`flex items-center p-2 min-h-[44px] min-w-[40px] justify-center transition-colors group ${isTransparent
+                    ? "text-white hover:text-white/80"
+                    : "text-[#122E46] hover:text-[#C5A880]"
+                    }`}
+                  title="Account"
+                  aria-label="Account"
+                >
+                  <User className="w-[19px] h-[19px] 3xl:w-5 3xl:h-5 4k:w-6 4k:h-6 stroke-[1.8] group-hover:scale-105 transition-transform" />
+                </Link>
 
-              {/* Cart */}
-              <button
-                onClick={openCart}
-                className={`flex items-center gap-1.5 4k:gap-2 p-2 min-h-[44px] min-w-[44px] justify-center transition-colors focus:outline-none cursor-pointer group ${isTransparent
-                  ? "text-white hover:text-white/80"
-                  : "text-[#122E46] hover:text-[#C5A880]"
-                  }`}
-                title="Shopping Bag"
-                aria-label="Shopping Bag"
-              >
-                <div className="relative flex items-center">
-                  <ShoppingBag className="w-[18px] h-[18px] 3xl:w-5 3xl:h-5 4k:w-6 4k:h-6 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                  {mounted && totalCount > 0 && (
-                    <span
-                      className={`sm:hidden absolute -top-1.5 -right-2 text-[10px] font-bold leading-none w-3.5 h-3.5 rounded-full flex items-center justify-center ${isTransparent ? "bg-white text-[#122E46]" : "bg-[#122E46] text-white"
-                        }`}
-                    >
-                      {totalCount}
+                {/* Wishlist */}
+                <Link
+                  href="/wishlist"
+                  className={`flex items-center p-2 min-h-[44px] min-w-[40px] justify-center transition-colors group ${isTransparent
+                    ? "text-white hover:text-white/80"
+                    : "text-[#122E46] hover:text-[#C5A880]"
+                    }`}
+                  title="Wishlist"
+                  aria-label="Wishlist"
+                >
+                  <div className="relative flex items-center">
+                    <Heart className="w-[19px] h-[19px] 3xl:w-5 3xl:h-5 4k:w-6 4k:h-6 stroke-[1.8] group-hover:scale-105 transition-transform" />
+                    <span className="absolute -top-2 -right-2.5 bg-[#B08328] text-white text-[10px] font-bold leading-none w-4 h-4 rounded-full flex items-center justify-center">
+                      {mounted ? wishlistCount : 0}
                     </span>
-                  )}
-                </div>
-                <span className="hidden sm:inline text-[14px] 3xl:text-[15px] 4k:text-[17px] font-sans font-medium tracking-wide">
-                  Cart
-                  {mounted && totalCount > 0 && (
-                    <span
-                      className={`ml-1 text-[12px] 4k:text-sm font-semibold ${isTransparent ? "text-white" : "text-[#122E46]"
-                        }`}
-                    >
-                      ({totalCount})
+                  </div>
+                </Link>
+
+                {/* Cart */}
+                <button
+                  onClick={openCart}
+                  className={`flex items-center p-2 min-h-[44px] min-w-[40px] justify-center transition-colors focus:outline-none cursor-pointer group ${isTransparent
+                    ? "text-white hover:text-white/80"
+                    : "text-[#122E46] hover:text-[#C5A880]"
+                    }`}
+                  title="Shopping Bag"
+                  aria-label="Shopping Bag"
+                >
+                  <div className="relative flex items-center">
+                    <ShoppingBag className="w-[19px] h-[19px] 3xl:w-5 3xl:h-5 4k:w-6 4k:h-6 stroke-[1.8] group-hover:scale-105 transition-transform" />
+                    <span className="absolute -top-2 -right-2.5 bg-[#B08328] text-white text-[10px] font-bold leading-none w-4 h-4 rounded-full flex items-center justify-center">
+                      {mounted ? totalCount : 0}
                     </span>
-                  )}
-                </span>
-              </button>
+                  </div>
+                </button>
+              </div>
             </div>
           </div>
         </div>

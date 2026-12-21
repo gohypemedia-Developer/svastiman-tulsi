@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { HomeTestimonialsSection } from "@/components/home/HomeTestimonialsSection";
 import { Plus, Minus } from "lucide-react";
 import { scrollToTarget } from "@/lib/scroll";
 
@@ -117,6 +118,8 @@ export function BraceletFaqAndProvenance({ onAcquireClick }: BraceletFaqAndProve
       </section>
 
       {/* ========================================================================= */}
+      <HomeTestimonialsSection />
+
       {/* SECTION 2: THE FOUR PILLARS OF GEMSTONE SACRED ORIGIN                     */}
       {/* ========================================================================= */}
       <section id="authenticity" className="w-full py-12 sm:py-24 3xl:py-28 4k:py-36 bg-[#FAF8F5]">

@@ -215,7 +215,7 @@ export function Footer() {
               <div className="flex items-center gap-2 sm:gap-2.5">
                 {/* Instagram */}
                 <a
-                  href="https://instagram.com"
+                  href="https://www.instagram.com/svastiman/"
                   target="_blank"
                   rel="noreferrer"
                   className="w-8 h-8 3xl:w-9 3xl:h-9 4k:w-11 4k:h-11 rounded-full bg-[#122E46] text-[#FAF8F5] flex items-center justify-center hover:bg-[#7A6242] transition-colors shadow-xs"
@@ -251,7 +251,7 @@ export function Footer() {
                 >
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                     <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z" />
-                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#FAF8F5" />
+                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#122E46" />
                   </svg>
                 </a>
               </div>
@@ -263,9 +263,15 @@ export function Footer() {
                 Office Address
               </h5>
               <p className="text-xs sm:text-[13px] 3xl:text-sm 4k:text-base text-stone-600 leading-relaxed font-light">
-                Himalayan Cloud Belts and Vrindavan Groves, India
+                D 10/1, Basement, Okhla Phase 2, New Delhi 110020
               </p>
-              <div className="pt-0.5">
+              <div className="pt-0.5 space-y-1">
+                <a
+                  href="tel:9810395588"
+                  className="block text-xs sm:text-[13px] 3xl:text-sm 4k:text-base text-stone-600 hover:text-[#122E46] transition-colors font-light"
+                >
+                  Phone No: 9810395588
+                </a>
                 <a
                   href="mailto:concierge@svastiman.com"
                   className="block text-xs sm:text-[13px] 3xl:text-sm 4k:text-base text-[#7A6242] hover:text-[#122E46] transition-colors underline underline-offset-2 font-medium break-all"

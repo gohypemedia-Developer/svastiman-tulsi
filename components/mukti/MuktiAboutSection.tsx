@@ -34,7 +34,7 @@ export function MuktiAboutSection({ onAcquireClick }: MuktiAboutSectionProps) {
             <div className="md:col-span-5 flex justify-center md:justify-start">
               <div className="relative aspect-[3/4] w-full max-w-[320px] sm:max-w-[360px] md:max-w-full overflow-hidden bg-[#FAF8F5] border border-[#E8E2D5] shadow-xs">
                 <Image
-                  src="/images/mukti/category_rudraksha.jpg"
+                  src="/images/mukti/lookbook_noface.jpg"
                   alt="Devotee wearing genuine consecrated Himalayan Nepali Rudraksha Mala in temple courtyard"
                   fill
                   sizes="(max-width: 768px) 360px, 450px"
@@ -277,7 +277,7 @@ export function MuktiAboutSection({ onAcquireClick }: MuktiAboutSectionProps) {
             className="group relative overflow-hidden bg-stone-900 text-[#FAF8F5] min-h-[360px] sm:min-h-[440px] 3xl:min-h-[500px] 4k:min-h-[580px] flex items-center justify-end border border-[#E8E2D5] cursor-pointer"
           >
             <Image
-              src="/images/mukti/category_rudraksha.jpg"
+              src="/images/mukti/lookbook_noface.jpg"
               alt="Devotee wearing genuine consecrated Himalayan Nepali Rudraksha Mala in sacred courtyard"
               fill
               className="object-cover object-left sm:object-[22%_35%] group-hover:scale-105 transition-transform duration-700 ease-out"

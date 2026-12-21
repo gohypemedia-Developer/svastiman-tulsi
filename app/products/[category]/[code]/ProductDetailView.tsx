@@ -113,9 +113,8 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               aria-label="Save to Wishlist"
             >
               <Bookmark
-                className={`w-4 h-4 transition-colors ${
-                  isSaved ? "fill-[#1A1815] text-[#1A1815]" : ""
-                }`}
+                className={`w-4 h-4 transition-colors ${isSaved ? "fill-[#1A1815] text-[#1A1815]" : ""
+                  }`}
               />
             </button>
           </div>
@@ -127,11 +126,10 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 <button
                   key={idx}
                   onClick={() => setSelectedImageIdx(idx)}
-                  className={`relative aspect-square rounded-xl overflow-hidden bg-white border-2 transition-all cursor-pointer ${
-                    selectedImageIdx === idx
-                      ? "border-[#1A1815] shadow-xs"
-                      : "border-[#E8E2D5] opacity-70 hover:opacity-100"
-                  }`}
+                  className={`relative aspect-square rounded-xl overflow-hidden bg-white border-2 transition-all cursor-pointer ${selectedImageIdx === idx
+                    ? "border-[#1A1815] shadow-xs"
+                    : "border-[#E8E2D5] opacity-70 hover:opacity-100"
+                    }`}
                 >
                   <Image src={img} alt="" fill className="object-cover" sizes="120px" />
                 </button>

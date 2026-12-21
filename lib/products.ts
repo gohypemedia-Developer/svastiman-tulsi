@@ -174,9 +174,9 @@ export const PRODUCTS: Product[] = [
     "associatedDeities": "Shri Krishna",
     "price": 399,
     "originalPrice": 549,
-    "image": "/images/products/tulsi/tulsi_01.jpg",
+    "image": "/images/new_tulsi.jpg",
     "images": [
-      "/images/products/tulsi/tulsi_01.jpg",
+      "/images/new_tulsi.jpg",
       "/images/products/tulsi/t01_beads_macro.jpg",
       "/images/products/tulsi/t01_pendant_detail.jpg",
       "/images/products/tulsi/t01_lock_knot_detail.jpg",

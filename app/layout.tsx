@@ -17,6 +17,7 @@ const sansFont = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://svastiman.com"),
   title: "Svastimān | House of Sacred Indian Materials and Traditional Knowledge",
   description:
     "Svastimān is a house of authentic Indian sacred materials, unheated earth gemstones, wild Himalayan Rudraksha, and Vrindavan Tulsi wood. Rooted in source, honored by hand.",

@@ -1,61 +1,105 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { scrollToTarget } from "@/lib/scroll";
+import Link from "next/link";
+
+const HERO_SLIDES = [
+  {
+    image: "/images/hero_tulsi.jpg",
+    alt: "Sacred Tulsi Kanthi Mala",
+    title: "Tulsi Kanthi Mala",
+    ctaText: "SHOP TULSI",
+    href: "/tulsi",
+  },
+  {
+    image: "/images/hero_bracelet.jpg",
+    alt: "Natural Healing Gemstone Bracelets",
+    title: "Sacred Bracelets",
+    ctaText: "SHOP BRACELETS",
+    href: "/bracelet",
+  },
+  {
+    image: "/images/hero_mukti.jpg",
+    alt: "Rudraksha – The Sacred Beads of Lord Shiva",
+    title: "RUDRAKSHA – The Sacred Beads of Lord Shiva",
+    ctaText: "SHOP MUKTI",
+    href: "/mukti",
+  },
+];
 
 export function TulsiHeroBanner() {
-  const scrollToProduct = () => {
-    const el = document.getElementById("best-sellers") || document.getElementById("discover-product");
-    if (el) {
-      scrollToTarget(el, { offset: -88, duration: 1.2 });
-    }
-  };
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 7000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <section className="relative w-full h-screen min-h-screen min-h-[100dvh] h-[100dvh] flex items-center justify-center overflow-hidden bg-[#FAF8F5] select-none">
-      {/* Background Hero Image - User Uploaded Banner (2.5K Ultra-Sharp, Adjusted Framing) */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/tulsi_hero_banner.jpg"
-          alt="Tulsi Kanthi Mala 1 Round Sacred Photography"
-          fill
-          priority
-          unoptimized
-          sizes="100vw"
-          className="object-cover object-[center_38%] sm:object-[center_34%]"
-        />
-        {/* Soft edge vignettes: Subtle top shadow for transparent navbar legibility, clear center, grounded bottom */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/50 z-10 pointer-events-none" />
+    <section className="relative w-full h-screen min-h-screen min-h-[100dvh] h-[100dvh] overflow-hidden bg-[#120F0D] select-none">
+      {/* Horizontal Sliding Track (Image + Text slide together from right) */}
+      <div
+        className="flex w-full h-full transition-transform duration-700 ease-in-out"
+        style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+      >
+        {HERO_SLIDES.map((slide, index) => (
+          <div
+            key={slide.image}
+            className="relative min-w-full w-full h-full flex items-center justify-start shrink-0"
+          >
+            <Image
+              src={slide.image}
+              alt={slide.alt}
+              fill
+              priority={index === 0}
+              unoptimized
+              sizes="100vw"
+              className={`object-cover object-center ${index === 1 ? "brightness-[0.85]" : ""
+                }`}
+            />
+
+            {/* Left-Aligned Editorial Content & Button */}
+            <div className="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 pt-32 sm:pt-44 pb-6 flex flex-col items-start justify-center text-left">
+              <h1
+                className={`font-serif font-normal tracking-[0.04em] sm:tracking-[0.06em] text-white uppercase leading-[1.12] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] mb-6 sm:mb-8 max-w-2xl ${
+                  index === 2
+                    ? "text-2xl sm:text-4xl md:text-[42px] lg:text-[46px] xl:text-[52px]"
+                    : "text-3xl sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[72px]"
+                }`}
+                style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
+              >
+                {slide.title}
+              </h1>
+
+              <Link
+                href={slide.href}
+                className="inline-flex items-center justify-center bg-white hover:bg-[#F7F5F0] text-[#122E46] text-[10px] sm:text-xs font-sans font-medium tracking-[0.2em] sm:tracking-[0.25em] uppercase px-7 sm:px-10 py-3 sm:py-3.5 rounded-none shadow-[0_4px_20px_rgba(0,0,0,0.25)] transition-all duration-300 active:scale-[0.98]"
+              >
+                {slide.ctaText}
+              </Link>
+            </div>
+          </div>
+        ))}
       </div>
 
-      {/* Centered Editorial Content matching AXELS Hierarchy */}
-      <div className="relative z-20 w-full max-w-4xl 3xl:max-w-5xl 4k:max-w-6xl mx-auto px-4 sm:px-8 4k:px-12 text-center flex flex-col items-center justify-center pt-16 sm:pt-20 4k:pt-24 pb-6">
-
-        {/* Massive Centered Serif Headline */}
-        <h1
-          className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-[68px] xl:text-[74px] 3xl:text-[84px] 4k:text-[96px] font-normal tracking-[0.05em] sm:tracking-[0.08em] 4k:tracking-[0.1em] text-white uppercase text-center leading-[1.14] sm:leading-[1.08] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] mb-3 sm:mb-4 4k:mb-6 max-w-3xl 4k:max-w-5xl"
-          style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
-        >
-          Tulsi Kanthi Mala
-        </h1>
-
-        {/* Subtitle Paragraph */}
-        <p className="text-xs sm:text-sm md:text-base 3xl:text-xl 4k:text-2xl text-white/95 font-sans font-normal tracking-wide leading-relaxed max-w-xl 3xl:max-w-3xl 4k:max-w-4xl mx-auto mb-7 sm:mb-8 3xl:mb-10 4k:mb-12 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
-          Rooted in Tradition. Connected Through Devotion.
-        </p>
-
-        {/* Solid White Button with Navy Text matching uploaded reference */}
-        <div>
+      {/* Middle-Bottom 3 Dot Indicators */}
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
+        {HERO_SLIDES.map((slide, index) => (
           <button
-            onClick={scrollToProduct}
-            className="inline-flex items-center justify-center bg-white hover:bg-[#F7F5F0] text-[#122E46] text-[10px] sm:text-xs 3xl:text-base 4k:text-lg font-sans font-medium tracking-[0.2em] sm:tracking-[0.25em] 4k:tracking-[0.28em] uppercase px-7 sm:px-10 3xl:px-14 4k:px-16 py-3 sm:py-3.5 3xl:py-4.5 4k:py-5 rounded-none shadow-[0_4px_20px_rgba(0,0,0,0.25)] transition-all duration-300 cursor-pointer active:scale-[0.98]"
-            aria-label="Shop Tulsi Mala T01 Now"
-          >
-            SHOP NOW
-          </button>
-        </div>
-
+            key={slide.image}
+            type="button"
+            onClick={() => setCurrentIndex(index)}
+            aria-label={`Go to slide ${index + 1}`}
+            className={`w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer ${index === currentIndex
+              ? "bg-white scale-110 shadow-[0_0_8px_rgba(0,0,0,0.4)]"
+              : "bg-white/50 hover:bg-white/80"
+              }`}
+          />
+        ))}
       </div>
     </section>
   );
