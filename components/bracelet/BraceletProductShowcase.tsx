@@ -467,7 +467,7 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
               {/* 1. TITLE & WISHLIST HEART */}
               <div className="flex items-start justify-between gap-3">
                 <h1
-                  className="text-xl sm:text-2xl lg:text-3xl 3xl:text-4xl 4k:text-5xl font-normal tracking-[0.04em] sm:tracking-[0.06em] text-[#122E46] uppercase leading-snug"
+                  className="text-2xl sm:text-3xl lg:text-4xl 3xl:text-5xl font-normal tracking-[0.04em] sm:tracking-[0.06em] text-[#122E46] uppercase leading-snug"
                   style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
                 >
                   {product.name}
@@ -603,7 +603,7 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                 </button>
 
                 {descOpen && (
-                  <div className="pt-2 4k:pt-3 text-xs 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
+                  <div className="pt-2 4k:pt-3 text-sm sm:text-[15px] 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
                     <p>{product.description}</p>
                   </div>
                 )}
@@ -690,7 +690,7 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                   </button>
 
                   {wearOpen && (
-                    <div className="pt-2 4k:pt-3 text-xs 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
+                    <div className="pt-2 4k:pt-3 text-sm sm:text-[15px] 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
                       <p>{product.howToWear}</p>
                     </div>
                   )}
@@ -714,7 +714,7 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                   </button>
 
                   {careOpen && (
-                    <div className="pt-2 4k:pt-3 text-xs 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
+                    <div className="pt-2 4k:pt-3 text-sm sm:text-[15px] 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
                       {product.cleansing && <p>{product.cleansing}</p>}
                       {product.careInstructions && (
                         <p className="pt-1.5 border-t border-stone-200/60 font-light">
@@ -743,7 +743,7 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                   </button>
 
                   {chargeOpen && (
-                    <div className="pt-2 4k:pt-3 text-xs 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
+                    <div className="pt-2 4k:pt-3 text-sm sm:text-[15px] 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
                       <p>{product.charging}</p>
                       {product.chargingFrequency && (
                         <p className="pt-1.5 border-t border-stone-200/60 font-medium text-stone-700">
@@ -772,7 +772,7 @@ export function BraceletProductShowcase({ productSku = "BRC01" }: { productSku?:
                   </button>
 
                   {guaranteeOpen && (
-                    <div className="pt-2 4k:pt-3 text-xs 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
+                    <div className="pt-2 4k:pt-3 text-sm sm:text-[15px] 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
                       {product.certificateTesting && (
                         <div className="flex items-center gap-2 text-[#122E46] font-medium">
                           <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />

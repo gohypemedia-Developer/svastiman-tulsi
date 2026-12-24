@@ -24,6 +24,7 @@ const HERO_SLIDES = [
     alt: "Rudraksha – The Sacred Beads of Lord Shiva",
     title: "RUDRAKSHA – The Sacred Beads of Lord Shiva",
     ctaText: "SHOP MUKTI",
+    ctaText: "SHOP MUKHI",
     href: "/mukti",
   },
 ];

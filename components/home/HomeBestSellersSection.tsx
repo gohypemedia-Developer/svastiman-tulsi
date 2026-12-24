@@ -21,6 +21,8 @@ const MIXED_BEST_SELLERS = [
     id: "best-mukti-mkt02",
     name: "Mukti Consecrated Mahamala (MKT02)",
     category: "Mukti",
+    name: "Mukhi Consecrated Mahamala (MKT02)",
+    category: "Mukhi",
     price: 1499,
     originalPrice: 2199,
     reviews: 28,

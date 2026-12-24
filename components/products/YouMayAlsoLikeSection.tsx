@@ -17,7 +17,7 @@ const RELATED_PRODUCTS = [
   },
   {
     id: "like-mukti-mkt02",
-    name: "Mukti Consecrated Mahamala (MKT02)",
+    name: "Mukhi Consecrated Mahamala (MKT02)",
     price: 1499,
     originalPrice: 2199,
     image: "/images/new_mukti.jpg",

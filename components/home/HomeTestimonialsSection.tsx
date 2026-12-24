@@ -16,6 +16,7 @@ const TESTIMONIALS = [
   {
     id: 2,
     badge: "MUKTI RUDRAKSHA",
+    badge: "MUKHI RUDRAKSHA",
     quote:
       "Authentic Himalayan Rudraksha with lab certification included. The craftsmanship and packaging reflect genuine respect for sacred tradition.",
     name: "Rhea Chawla",

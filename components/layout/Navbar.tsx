@@ -156,7 +156,7 @@ export function Navbar() {
 
   const isMuktiPage = pathname.startsWith("/mukti");
   const isBraceletPage = pathname.startsWith("/bracelet");
-  const isHomePage = pathname === "/" || pathname === "/tulsi" || pathname === "/mukti" || pathname === "/bracelet" || pathname === "/about";
+  const isHomePage = pathname === "/" || pathname === "/tulsi" || pathname === "/mukti" || pathname === "/bracelet" || pathname === "/about" || pathname === "/NewRudraksha";
   const isTransparent = isHomePage && !isScrolled && !mobileMenuOpen;
 
   const currentAnnouncements = isMuktiPage
@@ -199,6 +199,7 @@ export function Navbar() {
     { name: "Tulsi", href: "/tulsi" },
     { name: "Bracelet", href: "/bracelet" },
     { name: "Mukti", href: "/mukti" },
+    { name: "Mukhi", href: "/mukti" },
     { name: "Tulsi Kanthi Mala 1 Round (T01)", href: "/products/tulsi/t-01" },
     { name: "Discover Product (T01)", href: "/#discover-product" },
     { name: "Principles to wear Tulsi", href: "/principles-to-wear-tulsi" },
@@ -463,7 +464,7 @@ export function Navbar() {
                         : "text-[#122E46] hover:text-[#C5A880]"
                       }`}
                   >
-                    Mukti
+                    Mukhi
                   </Link>
 
                   <Link

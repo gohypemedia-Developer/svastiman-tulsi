@@ -47,6 +47,12 @@ export const MUKTI_CATALOG: Record<string, MuktiCatalogItem> = {
         src: "/images/mukti/products/prod_1_mukhi_silver_silk.jpg",
         alt: "Rare 1 Mukhi Nepali Rudraksha with 925 sterling silver cap",
       },
+      {
+        id: "detail",
+        label: "Detail",
+        src: "/images/mukti/products/prod_1_mukhi_silver.jpg",
+        alt: "1 Mukhi Nepali Rudraksha close-up detail",
+      },
     ],
     details: {
       ref: "MKT01",
@@ -429,7 +435,7 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
               {/* 1. TITLE & WISHLIST HEART */}
               <div className="flex items-start justify-between gap-3">
                 <h1
-                  className="text-xl sm:text-2xl lg:text-3xl 3xl:text-4xl 4k:text-5xl font-normal tracking-[0.04em] sm:tracking-[0.06em] text-[#122E46] uppercase leading-snug"
+                  className="text-2xl sm:text-3xl lg:text-4xl 3xl:text-5xl font-normal tracking-[0.04em] sm:tracking-[0.06em] text-[#122E46] uppercase leading-snug"
                   style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
                 >
                   {product.name}
@@ -562,7 +568,7 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
                 </button>
 
                 {descOpen && (
-                  <div className="pt-2 4k:pt-3 text-xs 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
+                  <div className="pt-2 4k:pt-3 text-sm sm:text-[15px] 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
                     <p>{product.description}</p>
                   </div>
                 )}
