@@ -14,7 +14,6 @@ const FEATURED_ITEMS = [
   },
   {
     id: "mukti-rudraksha",
-    title: "Mukti Rudraksha",
     title: "Mukhi Rudraksha",
     description: "Consecrated Rudraksha beads for inner peace.",
     image: "/images/new_mukti.jpg",

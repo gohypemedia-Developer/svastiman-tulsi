@@ -31,7 +31,6 @@ const MIXED_NEW_ARRIVALS = [
   },
   {
     id: "mukti-mkt02",
-    name: "Mukti Consecrated Mahamala (MKT02)",
     name: "Mukhi Consecrated Mahamala (MKT02)",
     price: 1499,
     originalPrice: 2199,
