@@ -16,11 +16,23 @@ const sansFont = Montserrat({
   display: "swap",
 });
 
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://svastiman-tulsi.vercel.app")
+).replace(/\/$/, "");
+
+const OG_TITLE =
+  "Svastimān | House of Sacred Indian Materials and Traditional Knowledge";
+const OG_DESCRIPTION =
+  "Svastimān is a house of authentic Indian sacred materials, unheated earth gemstones, wild Himalayan Rudraksha, and Vrindavan Tulsi wood. Rooted in source, honored by hand.";
+const OG_IMAGE_URL = `${SITE_URL}/images/og-preview.jpg`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://svastiman.com"),
-  title: "Svastimān | House of Sacred Indian Materials and Traditional Knowledge",
-  description:
-    "Svastimān is a house of authentic Indian sacred materials, unheated earth gemstones, wild Himalayan Rudraksha, and Vrindavan Tulsi wood. Rooted in source, honored by hand.",
+  metadataBase: new URL(SITE_URL),
+  title: OG_TITLE,
+  description: OG_DESCRIPTION,
   keywords: [
     "Svastiman",
     "House of Sacred Materials",
@@ -31,6 +43,30 @@ export const metadata: Metadata = {
     "Authentic Indian Heritage",
     "Sacred Malas",
   ],
+  openGraph: {
+    title: OG_TITLE,
+    description: OG_DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Svastimān",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: OG_IMAGE_URL,
+        secureUrl: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: OG_TITLE,
+        type: "image/jpeg",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: OG_TITLE,
+    description: OG_DESCRIPTION,
+    images: [OG_IMAGE_URL],
+  },
 };
 
 import { CartProvider } from "@/context/CartContext";

@@ -198,7 +198,6 @@ export function Navbar() {
   const shopCategories = [
     { name: "Tulsi", href: "/tulsi" },
     { name: "Bracelet", href: "/bracelet" },
-    { name: "Mukti", href: "/mukti" },
     { name: "Mukhi", href: "/mukti" },
     { name: "Tulsi Kanthi Mala 1 Round (T01)", href: "/products/tulsi/t-01" },
     { name: "Discover Product (T01)", href: "/#discover-product" },
@@ -206,13 +205,13 @@ export function Navbar() {
     { name: "Authenticity & Certificate", href: "/#authenticity" },
   ];
 
-  // Dedicated Mukti Page Navigation Categories
+  // Dedicated Mukhi Page Navigation Categories
   const muktiCategories = [
     { name: "1 Mukhi Nepali Rudraksha (MKT01)", href: "/mukti#mukti-best-sellers" },
-    { name: "Mukti Consecrated Mahamala (MKT02)", href: "/mukti#mukti-best-sellers" },
+    { name: "Mukhi Consecrated Mahamala (MKT02)", href: "/mukti#mukti-best-sellers" },
     { name: "Amazonite Sacred Bracelet", href: "/mukti#mukti-best-sellers" },
     { name: "Natural Amazonite 108 Japa Mala", href: "/mukti#mukti-best-sellers" },
-    { name: "Discover All Mukti Products (9 Items)", href: "/mukti#discover-our-products" },
+    { name: "Discover All Mukhi Products", href: "/mukti#discover-our-products" },
     { name: "About Us & Himalayan Heritage", href: "/mukti/about" },
   ];
 
@@ -521,7 +520,7 @@ export function Navbar() {
                 {/* Account */}
                 <Link
                   href="/login"
-                  className={`flex items-center p-2 min-h-[44px] min-w-[40px] justify-center transition-colors group ${isTransparent
+                  className={`hidden lg:flex items-center p-2 min-h-[44px] min-w-[40px] justify-center transition-colors group ${isTransparent
                     ? "text-white hover:text-white/80"
                     : "text-[#122E46] hover:text-[#C5A880]"
                     }`}
@@ -534,7 +533,7 @@ export function Navbar() {
                 {/* Wishlist */}
                 <Link
                   href="/wishlist"
-                  className={`flex items-center p-2 min-h-[44px] min-w-[40px] justify-center transition-colors group ${isTransparent
+                  className={`hidden lg:flex items-center p-2 min-h-[44px] min-w-[40px] justify-center transition-colors group ${isTransparent
                     ? "text-white hover:text-white/80"
                     : "text-[#122E46] hover:text-[#C5A880]"
                     }`}
@@ -574,7 +573,7 @@ export function Navbar() {
         {/* Mobile Slide-down Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-[#E2DEC9] bg-[#F9F8F5] px-6 py-6 space-y-4 shadow-xl max-h-[80vh] overflow-y-auto animate-in slide-in-from-top duration-200" data-lenis-prevent>
-            {isMuktiPage ? (
+            {false ? (
               /* Mukti Dedicated Mobile Links */
               <div className="space-y-1">
                 <Link
@@ -586,7 +585,7 @@ export function Navbar() {
                 </Link>
                 <div className="py-2.5 border-b border-[#E2DEC9]/40">
                   <span className="block text-xs uppercase tracking-widest text-[#122E46] font-semibold mb-2">
-                    Shop Mukti Collection
+                    Shop Mukhi Collection
                   </span>
                   <div className="pl-3 space-y-2 border-l-2 border-[#122E46]/30">
                     {muktiCategories.map((cat) => (

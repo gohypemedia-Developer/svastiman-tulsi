@@ -66,7 +66,7 @@ export function HomeFeaturedCollectionSection() {
 
         {/* Expanding Accordion Cards */}
         <div
-          className="flex flex-col md:flex-row gap-3 sm:gap-3.5 h-auto md:h-[440px] lg:h-[480px]"
+          className="flex flex-row overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden gap-3 sm:gap-3.5 pb-2 md:pb-0 h-auto md:h-[440px] lg:h-[480px]"
           onMouseLeave={() => setHoveredIndex(null)}
         >
           {FEATURED_ITEMS.map((item, idx) => {
@@ -76,7 +76,7 @@ export function HomeFeaturedCollectionSection() {
                 key={item.id}
                 href={item.href}
                 onMouseEnter={() => setHoveredIndex(idx)}
-                className={`relative rounded-xl overflow-hidden bg-[#122E46] transition-all duration-500 ease-out min-h-[220px] md:min-h-0 flex flex-col justify-end p-4 sm:p-5 ${isExpanded ? "md:flex-[2.6]" : "md:flex-1"
+                className={`relative shrink-0 w-[75vw] sm:w-[48vw] md:w-auto snap-start rounded-xl overflow-hidden bg-[#122E46] transition-all duration-500 ease-out min-h-[280px] md:min-h-0 flex flex-col justify-end p-4 sm:p-5 ${isExpanded ? "md:flex-[2.6]" : "md:flex-1"
                   }`}
               >
                 <Image
