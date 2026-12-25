@@ -97,13 +97,18 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 sm:space-y-2.5 4k:space-y-3.5 text-xs sm:text-[13px] 3xl:text-sm 4k:text-base text-stone-700">
               <li>
-                <a href="mailto:concierge@svastiman.com" className="hover:text-[#7A6242] hover:translate-x-0.5 transition-all inline-block">
+                <Link href="/contact" className="hover:text-[#7A6242] hover:translate-x-0.5 transition-all inline-block">
                   Contact
-                </a>
+                </Link>
               </li>
               <li>
-                <Link href="/authenticity-charter" className="hover:text-[#7A6242] hover:translate-x-0.5 transition-all inline-block">
+                <Link href="/return-policy" className="hover:text-[#7A6242] hover:translate-x-0.5 transition-all inline-block">
                   Return / Exchange
+                </Link>
+              </li>
+              <li>
+                <Link href="/refund-policy" className="hover:text-[#7A6242] hover:translate-x-0.5 transition-all inline-block">
+                  Refund Policy
                 </Link>
               </li>
               <li>
@@ -273,10 +278,10 @@ export function Footer() {
                   Phone No: 9810395588
                 </a>
                 <a
-                  href="mailto:concierge@svastiman.com"
+                  href="mailto:support@svastiman.com"
                   className="block text-xs sm:text-[13px] 3xl:text-sm 4k:text-base text-[#7A6242] hover:text-[#122E46] transition-colors underline underline-offset-2 font-medium break-all"
                 >
-                  concierge@svastiman.com
+                  support@svastiman.com
                 </a>
               </div>
             </div>

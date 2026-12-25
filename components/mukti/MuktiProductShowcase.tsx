@@ -8,6 +8,10 @@ import {
   Heart,
   ChevronDown,
   ChevronLeft,
+  RotateCcw,
+  Banknote,
+  Truck,
+  Award,
   ChevronRight,
   X,
   ShieldCheck,
@@ -351,7 +355,7 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
       {/* SECTION 1: LUXURY PRODUCT SHOWCASE (Matching Image 1)                     */}
       {/* ========================================================================= */}
       <section id="product-showcase" className="w-full pt-6 sm:pt-10 3xl:pt-14 4k:pt-18 pb-16 sm:pb-24 3xl:pb-28 4k:pb-36">
-        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14">
 
           {/* 2-COLUMN LUXURY SHOWCASE (50/50 Balanced matching Image 1) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 xl:gap-20 3xl:gap-24 4k:gap-28 items-start">
@@ -367,7 +371,7 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
                     <button
                       key={view.id}
                       onClick={() => setSelectedIdx(idx)}
-                      className={`relative aspect-square w-full overflow-hidden bg-white transition-all cursor-pointer text-left focus:outline-none ${isActive
+                      className={`relative aspect-square w-full rounded-lg overflow-hidden bg-white transition-all cursor-pointer text-left focus:outline-none ${isActive
                         ? "border-2 border-[#122E46]"
                         : "border border-[#E8E2D5] opacity-75 hover:opacity-100"
                         }`}
@@ -389,7 +393,7 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
               {/* Clean Square Main Image Container */}
               <div
                 onClick={() => setLightboxOpen(true)}
-                className="relative aspect-square max-h-[75vh] w-full flex-1 rounded-none overflow-hidden bg-white border border-[#E8E2D5] cursor-pointer group shadow-2xs"
+                className="relative aspect-square max-h-[75vh] w-full flex-1 rounded-xl overflow-hidden bg-white border border-[#E8E2D5] cursor-pointer group shadow-2xs"
               >
                 <Image
                   src={product.gallery[selectedIdx]?.src || product.image}
@@ -429,7 +433,7 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
               </div>
             </div>
 
-            {/* RIGHT COLUMN: PRODUCT INFO & LUXURY HIERARCHY (Matching Image 1) */}
+            {/* RIGHT COLUMN: PRODUCT INFO & LUXURY HIERARCHY */}
             <div className="flex flex-col space-y-5 sm:space-y-6 pt-1 lg:pt-2">
 
               {/* 1. TITLE & WISHLIST HEART */}
@@ -452,13 +456,53 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
                       image: product.image,
                     })
                   }
-                  className={`p-2 min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors cursor-pointer ${isSaved ? "text-rose-600" : "text-stone-400 hover:text-[#122E46]"
+                  className={`p-2 min-h-[40px] min-w-[40px] rounded-full bg-white shadow-sm flex items-center justify-center transition-colors cursor-pointer ${isSaved ? "text-rose-600" : "text-[#122E46] hover:text-[#B08328]"
                     }`}
                   title={isSaved ? "Remove from Wishlist" : "Add to Wishlist"}
                   aria-label="Wishlist"
                 >
-                  <Heart className={`w-5 h-5 stroke-[1.2] ${isSaved ? "fill-rose-600" : ""}`} />
+                  <Heart className={`w-5 h-5 stroke-[1.5] ${isSaved ? "fill-rose-600" : ""}`} />
                 </button>
+              </div>
+
+              <div className="flex items-center justify-between gap-4 border-y border-[#E8E2D5] py-3">
+                <div className="flex items-baseline gap-2.5 flex-wrap">
+                  <span className="text-sm font-sans font-medium text-stone-500">Price :</span>
+                  <span className="text-xl sm:text-2xl font-sans font-semibold text-[#122E46]">
+                    ₹{product.price.toLocaleString("en-IN")}
+                  </span>
+                  {product.originalPrice && product.originalPrice > product.price && (
+                    <span className="text-xs sm:text-sm font-sans font-medium text-amber-600">
+                      - {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% off
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-center gap-1 text-sm font-sans font-medium text-[#122E46] shrink-0">
+                  <span>4.9</span>
+                  <span className="text-amber-500">★</span>
+                </div>
+              </div>
+
+              {/* 4-ICON TRUST STRIP */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-1 pb-2 border-b border-[#E8E2D5]">
+                {[
+                  { icon: RotateCcw, label: "Return & Exchange" },
+                  { icon: Banknote, label: "Pay on Delivery" },
+                  { icon: Truck, label: "Free Delivery" },
+                  { icon: Award, label: "Top Brand" },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.label} className="flex flex-col items-center text-center gap-1.5">
+                      <div className="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center">
+                        <Icon className="w-5 h-5 text-[#122E46] stroke-[1.5]" />
+                      </div>
+                      <span className="text-[11px] sm:text-xs font-sans text-[#122E46] leading-tight">
+                        {item.label}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
 
               {/* 2. SIZE SELECTOR & FIND YOUR SIZE LINK */}
@@ -503,15 +547,13 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
                 </div>
 
                 {/* Clean "Find your size" link */}
-                <div className="pt-0.5">
-                  <button
-                    type="button"
-                    onClick={() => setSizeGuideOpen(true)}
-                    className="text-[11px] font-sans text-stone-500 hover:text-[#122E46] transition-colors cursor-pointer underline underline-offset-2"
-                  >
-                    Find your size &amp; guide
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setSizeGuideOpen(true)}
+                  className="ml-4 text-[11px] font-sans text-stone-500 hover:text-[#122E46] transition-colors cursor-pointer underline underline-offset-2 whitespace-nowrap"
+                >
+                  Find your size &amp; guide
+                </button>
               </div>
 
               {/* 3. PRICE & TAXES */}
@@ -531,23 +573,32 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
                 </div>
               </div>
 
-              {/* 4. ACTION BUTTONS: SACRED ORIGIN + ADD TO CART */}
+              {/* 4. ACTION BUTTONS: ADD TO CART + FAVORITE */}
               <div className="pt-2 pb-5 border-b border-[#E8E2D5]">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="flex flex-col gap-3 w-full">
                   <button
                     type="button"
-                    onClick={() => setRitualsGuideOpen(true)}
-                    className="w-full py-3 4k:py-4 px-4 4k:px-6 border border-[#122E46] text-[#122E46] bg-transparent hover:bg-[#122E46] hover:text-[#FAF8F5] transition-all duration-200 text-xs 4k:text-sm font-mono uppercase tracking-[0.14em] text-center font-medium flex items-center justify-center cursor-pointer"
+                    onClick={handleAddToCart}
+                    className="w-full py-4 px-7 rounded-md bg-[#122E46] hover:bg-[#1B3C59] text-white transition-all duration-200 text-sm font-sans font-medium text-center flex items-center justify-center cursor-pointer shadow-xs active:scale-[0.99]"
                   >
-                    Sacred Origin &amp; Care
+                    {added ? "Added to Cart" : "Add to Cart"}
                   </button>
 
                   <button
                     type="button"
-                    onClick={handleAddToCart}
-                    className="w-full py-3 4k:py-4 px-4 4k:px-6 bg-[#122E46] hover:bg-[#1B3C59] text-[#FAF8F5] border border-[#122E46] transition-all duration-200 text-xs 4k:text-sm font-mono uppercase tracking-[0.14em] text-center font-medium flex items-center justify-center cursor-pointer shadow-xs active:scale-[0.99]"
+                    onClick={() =>
+                      toggleWishlist({
+                        id: `prod-mukti-${product.sku.toLowerCase()}`,
+                        name: product.name,
+                        price: product.price,
+                        originalPrice: product.originalPrice,
+                        image: product.image,
+                      })
+                    }
+                    className="w-full py-4 px-7 rounded-md bg-white border border-[#122E46]/40 text-[#122E46] hover:border-[#122E46] transition-all duration-200 text-sm font-sans font-medium text-center flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    {added ? "Added To Cart" : "Add To Cart"}
+                    <span>{isSaved ? "Favorited" : "Favorite"}</span>
+                    <Heart className={`w-4 h-4 stroke-[1.6] ${isSaved ? "fill-rose-600 text-rose-600" : ""}`} />
                   </button>
                 </div>
               </div>
@@ -568,7 +619,7 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
                 </button>
 
                 {descOpen && (
-                  <div className="pt-2 4k:pt-3 text-sm sm:text-[15px] 3xl:text-base 4k:text-lg font-sans text-stone-600 leading-relaxed 4k:leading-[1.75] space-y-2">
+                  <div className="pt-2 4k:pt-3 text-[15px] sm:text-base 3xl:text-lg 4k:text-xl font-sans text-stone-800 leading-relaxed 4k:leading-[1.75] space-y-2">
                     <p>{product.description}</p>
                   </div>
                 )}
@@ -590,44 +641,44 @@ export function MuktiProductShowcase({ productSku = "MKT01" }: { productSku?: st
                 </button>
 
                 {detailsOpen && (
-                  <div className="pt-4 4k:pt-6 grid grid-cols-2 sm:grid-cols-3 gap-y-4 sm:gap-y-5 4k:gap-y-7 gap-x-3 sm:gap-x-4 4k:gap-x-6 text-xs 3xl:text-base 4k:text-lg font-sans">
+                  <div className="pt-4 4k:pt-6 grid grid-cols-2 sm:grid-cols-3 gap-y-4 sm:gap-y-5 4k:gap-y-7 gap-x-3 sm:gap-x-4 4k:gap-x-6 text-sm sm:text-[15px] 3xl:text-base 4k:text-lg font-sans">
                     <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 block mb-1 font-normal">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-stone-600 block mb-1 font-normal">
                         Ref.
                       </span>
                       <span className="text-[#122E46] font-normal">{product.details.ref}</span>
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 block mb-1 font-normal">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-stone-600 block mb-1 font-normal">
                         Structure
                       </span>
                       <span className="text-[#122E46] font-normal">{product.details.structure}</span>
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 block mb-1 font-normal">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-stone-600 block mb-1 font-normal">
                         Bead Size
                       </span>
                       <span className="text-[#122E46] font-normal">{product.details.beadSize}</span>
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 block mb-1 font-normal">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-stone-600 block mb-1 font-normal">
                         Material
                       </span>
                       <span className="text-[#122E46] font-normal">{product.details.material}</span>
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 block mb-1 font-normal">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-stone-600 block mb-1 font-normal">
                         Associated Deity
                       </span>
                       <span className="text-[#122E46] font-normal">{product.details.deity}</span>
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 block mb-1 font-normal">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-stone-600 block mb-1 font-normal">
                         Made In
                       </span>
                       <span className="text-[#122E46] font-normal">{product.details.madeIn}</span>

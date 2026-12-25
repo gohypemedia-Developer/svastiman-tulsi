@@ -9,14 +9,13 @@ import {
   ShieldCheck,
   Check,
   Plus,
-  Bookmark,
+  Heart,
   ChevronDown,
   ChevronUp,
   Sparkles,
   Info,
   Layers,
   MapPin,
-  Heart,
   SlidersHorizontal,
 } from "lucide-react";
 import { Product } from "@/lib/products";
@@ -290,7 +289,7 @@ export function TulsiCategoryView({
                       className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-stone-700 hover:text-[#1A1815] shadow-xs cursor-pointer transition-transform active:scale-95"
                       aria-label="Save to Wishlist"
                     >
-                      <Bookmark
+                      <Heart
                         className={`w-4 h-4 ${isSaved ? "fill-[#1A1815] text-[#1A1815]" : ""
                           }`}
                       />

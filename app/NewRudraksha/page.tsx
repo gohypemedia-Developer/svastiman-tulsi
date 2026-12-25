@@ -62,10 +62,10 @@ function NewRudrakshaContent() {
 
       <main className="flex-1">
         {/* 1. PREMIUM HERO BANNER */}
-        <section className="relative w-full min-h-[calc(100vh-72px)] flex items-center overflow-hidden bg-[#0B1E33]">
+        <section className="relative w-full min-h-[460px] sm:min-h-[calc(100vh-72px)] flex items-center overflow-hidden bg-[#0B1E33]">
           <Image
             src="/images/new_rudraksha_hero.jpg"
-            alt="Rudraksha â€“ The Sacred Beads of Lord Shiva"
+            alt="Rudraksha – The Sacred Beads of Lord Shiva"
             fill
             priority
             unoptimized
@@ -73,10 +73,10 @@ function NewRudrakshaContent() {
             className="object-cover object-center"
           />
 
-          <div className="relative z-10 w-full pl-8 pr-5 sm:pl-14 sm:pr-8 lg:pl-20 lg:pr-12 pt-28 pb-14 sm:pt-36 sm:pb-16">
-            <div className="max-w-2xl space-y-5 text-left">
+          <div className="relative z-10 w-full px-5 sm:pl-14 sm:pr-8 lg:pl-20 lg:pr-12 pt-24 pb-12 sm:pt-36 sm:pb-16">
+            <div className="max-w-2xl space-y-4 sm:space-y-5 text-left">
               <h1
-                className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-normal leading-[1.15] tracking-wide text-white uppercase"
+                className="font-serif text-2xl sm:text-4xl lg:text-[46px] font-normal leading-[1.15] tracking-wide text-white uppercase"
                 style={{ fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif" }}
               >
                 RUDRAKSHA &ndash; THE SACRED
@@ -89,8 +89,8 @@ function NewRudrakshaContent() {
 
               <div className="pt-2">
                 <a
-                  href="#buy-rudraksha"
-                  className="inline-flex items-center justify-center bg-white hover:bg-[#F7F5F0] text-[#122E46] text-xs font-sans font-medium tracking-[0.2em] uppercase px-8 py-3.5 transition-colors"
+                  href="#rudraksha-products"
+                  className="inline-flex items-center justify-center bg-white hover:bg-[#F7F5F0] text-[#122E46] text-xs font-sans font-medium tracking-[0.2em] uppercase px-7 sm:px-8 py-3 sm:py-3.5 transition-colors"
                 >
                   SHOP NOW
                 </a>
@@ -100,7 +100,7 @@ function NewRudrakshaContent() {
         </section>
 
         {/* PRODUCTS SECTION */}
-        <section className="w-full bg-[#FAF8F5] py-14 sm:py-16 px-5 sm:px-8 lg:px-14 border-b border-[#E8DEC8]/70">
+        <section id="rudraksha-products" className="w-full bg-[#FAF8F5] py-12 sm:py-16 px-4 sm:px-8 lg:px-14 border-b border-[#E8DEC8]/70">
           <div className="max-w-7xl mx-auto">
             <h2
               className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#122E46] text-left font-normal tracking-wide mb-5"
@@ -196,7 +196,7 @@ function NewRudrakshaContent() {
                             })
                           }
                           aria-label={`Add ${item.name} to wishlist`}
-                          className="absolute top-2.5 right-2.5 z-10 w-8 h-8 flex items-center justify-center text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] hover:scale-110 transition-transform cursor-pointer"
+                          className="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white text-[#122E46] shadow-sm flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
                         >
                           <Heart
                             className={`w-4 h-4 stroke-[1.8] ${
@@ -287,6 +287,25 @@ function NewRudrakshaContent() {
                           className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                         />
                       </Link>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          toggleWishlist({
+                            id: productId,
+                            name: item.name,
+                            price: item.price,
+                            image: item.image,
+                          })
+                        }
+                        aria-label={`Add ${item.name} to wishlist`}
+                        className="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white text-[#122E46] shadow-sm flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
+                      >
+                        <Heart
+                          className={`w-4 h-4 stroke-[1.8] ${
+                            isInWishlist(productId) ? "fill-[#B08328] text-[#B08328]" : ""
+                          }`}
+                        />
+                      </button>
                       <button
                         type="button"
                         onClick={() => {

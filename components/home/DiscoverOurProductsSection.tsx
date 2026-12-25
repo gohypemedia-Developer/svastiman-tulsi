@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Bookmark, Check, Plus } from "lucide-react";
+import { Heart, Check, Plus } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
 export interface DiscoverProduct {
@@ -169,7 +169,7 @@ export function DiscoverOurProductsSection() {
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
 
-                {/* Bookmark Wishlist Button (Discreet in Top Right) */}
+                {/* Heart Wishlist Button (Discreet in Top Right) */}
                 <button
                   type="button"
                   onClick={(e) => handleToggleSave(prod, e)}
@@ -177,7 +177,7 @@ export function DiscoverOurProductsSection() {
                   aria-label="Save to Wishlist"
                   title="Save to Wishlist"
                 >
-                  <Bookmark
+                  <Heart
                     className={`w-3.5 h-3.5 transition-colors ${isInWishlist(prod.id)
                       ? "fill-[#122E46] text-[#122E46]"
                       : "stroke-[1.8]"

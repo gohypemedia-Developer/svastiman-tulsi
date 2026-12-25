@@ -140,7 +140,7 @@ export function HomeBestSellersSection() {
                     })
                   }
                   aria-label={`Add ${item.name} to wishlist`}
-                  className="absolute top-2.5 right-2.5 z-10 w-8 h-8 flex items-center justify-center text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] hover:scale-110 transition-transform cursor-pointer"
+                  className="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white text-[#122E46] shadow-sm flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
                 >
                   <Heart
                     className={`w-4 h-4 stroke-[1.8] ${isInWishlist(item.id) ? "fill-[#B08328] text-[#B08328]" : ""

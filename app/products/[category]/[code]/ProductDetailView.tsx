@@ -7,7 +7,7 @@ import {
   ArrowLeft,
   ShoppingBag,
   Check,
-  Bookmark,
+  Heart,
   ShieldCheck,
   Truck,
   Sparkles,
@@ -95,7 +95,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
 
-            {/* Bookmark button */}
+            {/* Heart button */}
             <button
               onClick={() =>
                 toggleWishlist({
@@ -112,7 +112,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               className="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-stone-700 hover:text-[#1A1815] shadow-sm cursor-pointer transition-transform active:scale-95"
               aria-label="Save to Wishlist"
             >
-              <Bookmark
+              <Heart
                 className={`w-4 h-4 transition-colors ${isSaved ? "fill-[#1A1815] text-[#1A1815]" : ""
                   }`}
               />

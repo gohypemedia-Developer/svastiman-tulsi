@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Bookmark, Check, Plus, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, Heart, Check, Plus, ChevronLeft, ChevronRight } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
 // 5 Vertical Editorial Lookbook Cards (Directly below Hero, matching Tulsi Page layout)
@@ -334,13 +334,6 @@ export function MuktiBestSellersSection() {
             </h2>
           </div>
 
-          <a
-            href="#discover-our-products"
-            className="inline-flex items-center gap-1.5 4k:gap-2.5 text-xs sm:text-[13px] 3xl:text-base 4k:text-lg font-sans font-medium text-stone-600 hover:text-[#122E46] transition-colors group self-start sm:self-auto"
-          >
-            <span>View All Best Seller</span>
-            <ArrowRight className="w-3.5 h-3.5 4k:w-5 4k:h-5 group-hover:translate-x-1 transition-transform" />
-          </a>
         </div>
 
         {/* ========================================================================= */}
@@ -363,7 +356,7 @@ export function MuktiBestSellersSection() {
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
 
-                {/* Bookmark Wishlist Button */}
+                {/* Heart Wishlist Button */}
                 <button
                   type="button"
                   onClick={(e) => handleToggleSave(prod, e)}
@@ -371,7 +364,7 @@ export function MuktiBestSellersSection() {
                   aria-label="Save to Wishlist"
                   title="Save to Wishlist"
                 >
-                  <Bookmark
+                  <Heart
                     className={`w-4 h-4 4k:w-5 4k:h-5 transition-colors ${
                       isInWishlist(prod.id)
                         ? "fill-[#122E46] text-[#122E46]"
